@@ -58,7 +58,7 @@
 <main id="main" class="prose">
 <h1 id="cusf-landing-predictor">CUSF Landing Predictor</h1>
 <p class="lede">A web tool for predicting the flight path and landing location of latex sounding balloons.</p>
-<p>Given a launch site, a balloon and a payload, the predictor models the ascent and descent of the balloon against forecast winds and returns a predicted trajectory, burst point and landing location. It was written for Cambridge University Spaceflight (CUSF), and the standalone version released in 2010 is still the basis of the predictor running today at <a href="https://predict.sondehub.org/">predict.sondehub.org</a>.</p>
+<p>Given a launch site, a balloon and a payload, the predictor models the ascent and descent of the balloon against forecast winds and returns a predicted trajectory, burst point and landing location. I wrote the Version 2 tool for Cambridge University Spaceflight (CUSF) in 2010 with Adam Greig. It has kept going ever since, and now runs at <a href="https://predict.sondehub.org/">predict.sondehub.org</a>.</p>
 
 <h2 id="what-it-does">What it does</h2>
 <p>A prediction takes the launch parameters and the forecast winds and works out where the balloon will go:</p>
@@ -103,19 +103,21 @@
 </figure>
 <p>The core is a C model that integrates the balloon&rsquo;s ascent and descent through the wind field; the original landing prediction code was written by Rob Anderson and modified by Fergus Noble. A Python script, <code>predict.py</code>, fetches the GFS data with pydap, writes the scenario to an INI file and runs the model. The front end is PHP with jQuery, and draws the results on a map. Predictions are cached in per-scenario directories and expire after seven days, with nightly cron jobs clearing the pydap cache and pruning old predictions.</p>
 
-<h2 id="standalone-predictor">The standalone predictor</h2>
-<p>The Version 2 tool was released in 2010 as a standalone version of the predictor, so that it could be installed and run independently of the website around it. The repository, <a href="https://github.com/jonsowman/cusf-standalone-predictor">jonsowman/cusf-standalone-predictor</a>, holds the whole system &mdash; the C model, the Python glue, the PHP front end and the JavaScript interface &mdash; under the GPL.</p>
-<p>Most of the new work in Version 2 was in the web interface, written by Jon Sowman and Adam Greig:</p>
+<h2 id="my-part">My part in it</h2>
+<p>I started the <a href="https://github.com/jonsowman/cusf-standalone-predictor">standalone predictor repository</a> on 26 May 2010, so that the tool could be installed and run on its own rather than as part of the website around it. It holds the whole system &mdash; the C model, the Python glue, the PHP front end and the JavaScript interface &mdash; under the GPL, and most of my work went into the web interface.</p>
 <ul>
-<li>the front end and the JavaScript modules that drive it (<code>index.php</code> and <code>js/pred/</code>);</li>
-<li>map interaction &mdash; setting the launch location by clicking the map or entering it by hand, panning to the result, marker information giving the burst latitude, longitude and time, and the delta square drawn around the landing site;</li>
-<li>scenarios &mdash; launch sites read from <code>sites.json</code>, predictions saved and loaded by their identifier, hash links in the URL, and the form re-populated from an existing prediction;</li>
-<li>the debug console and the about window, and the messages shown when an input is out of range or a prediction fails.</li>
+<li><strong>The front end and its JavaScript</strong> &mdash; <code>index.php</code> and the modules under <code>js/pred/</code>. In January 2011 I split the interface into separate files (<code>pred.js</code>, <code>pred-ui.js</code>, <code>pred-map.js</code>, <code>pred-cookie.js</code>, <code>pred-config.js</code> and <code>pred-event.js</code>), because it had grown too large for a single script.</li>
+<li><strong>Map interaction</strong> &mdash; setting the launch location by clicking the map or entering it by hand, panning to the result, marker information giving the burst latitude, longitude and time, and the delta square drawn around the landing site.</li>
+<li><strong>Scenarios</strong> &mdash; launch sites read from <code>sites.json</code>, predictions saved and loaded by their identifier, hash links in the URL, and the form re-populated from an existing prediction.</li>
+<li><strong>The interface around it</strong> &mdash; the debug console and the about window, the burst calculator front end, and the messages shown when an input is out of range or a prediction fails.</li>
 </ul>
-<p>Adam Greig wrote much of <code>predict.py</code> and the burst calculator, whose maths came from a spreadsheet by Steve Randall; Daniel Richman later reworked the error handling and the handling of the uncertainty deltas, and fixed a number of issues in the prediction and CSV output. The repository carries about 330 commits, the great majority of them from the first two years.</p>
+<p>My own contributions run from May 2010 to March 2012. The bulk of the work was through the summer of 2010, with a second run in January 2011 &mdash; the JavaScript refactor, the burst calculator and the error messages, along with the <code>AUTHORS</code>, <code>CREDITS</code> and <code>LICENSE</code> files &mdash; and a last few fixes in March 2012. The repository now holds a little over 320 commits, of which 257 are mine.</p>
+<p>Adam Greig wrote much of <code>predict.py</code> and the burst calculator (whose maths came from a spreadsheet by Steve Randall), and worked on the tool with me throughout. Daniel Richman took over much of the later development from 2011, reworking the error handling and the uncertainty deltas and fixing a number of issues in the prediction and CSV output.</p>
 
-<h2 id="today">Where it runs now</h2>
-<p>The instance at <a href="https://predict.sondehub.org/">predict.sondehub.org</a> is the Leaflet version, maintained by <a href="https://github.com/projecthorus/leaflet_predictor">Project Horus</a>. The map has moved from Google Maps to Leaflet with OpenStreetMap tiles, and the prediction itself now runs behind the <a href="https://github.com/cuspaceflight/tawhiri">Tawhiri</a> API, a later CUSF rewrite of the model, through a SondeHub-hosted instance. The old predictor URL at habhub.org now forwards to the SondeHub tracker, but the running tool still carries the Version 2 credit in its about box.</p>
+<h2 id="since-then">Since then</h2>
+<p>The tool carried on after I handed it over. Adam Greig and Daniel Richman maintained it through 2011 and 2012, and the repository saw occasional fixes as late as 2014.</p>
+<p>In 2013 CUSF rewrote the prediction as <a href="https://github.com/cuspaceflight/tawhiri">Tawhiri</a>, a Python web API &mdash; the same model, but offered as a service rather than as a self-contained website &mdash; and the habhub predictor moved onto it. The interface has since been rebuilt on <a href="https://github.com/projecthorus/leaflet_predictor">Leaflet</a> by Project Horus, replacing Google Maps, and the SondeHub instance of Tawhiri now powers <a href="https://predict.sondehub.org/">predict.sondehub.org</a>. The old habhub URL forwards to the SondeHub tracker.</p>
+<p>The running tool still carries the Version 2 credit in its about box, which is where the names below come from.</p>
 
 <h2 id="credits">Credits</h2>
 <div class="table-wrap compact">
