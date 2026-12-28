@@ -1,108 +1,66 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-        <meta charset="">
-    <title>Apex I Kernel Dev Log | jonsowman</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Test description">
-    <meta name="author" content="">
-
-        <!--[if lt IE 9]>
-      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
-        <link href="/media/css/bootstrap.css" rel="stylesheet">
-    <style type="text/css">
-        body {
-            padding-top: 60px;
-            padding-bottom: 40px;
-        }
-        .sidebar-nav {
-            padding: 9px 0;
-        }
-
-        @media (max-width: 980px) {
-            /* Enable use of
-            floated navbar
-            text */
-            .navbar-text.pull-right
-            {
-                float:
-                none;
-                padding-left:
-                5px;
-                padding-right:
-                5px;
-            }
-        }
-    </style>
-    <link href="/media/css/variables.less" rel="stylesheet">
-    <link href="/media/css/bootswatch.less" rel="stylesheet">
-    <link href="/media/css/hexoc.css" rel="stylesheet">
-        
-            <link rel="shortcut icon" href="/media/img/favicon.ico">
-    <link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/media/img/appleimgim-touch-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/media/img/apple-touch-icon-114x114.png">
-        
-        
-                  </head>
-
-  <body class="apex-i-kernel-devlog">
-
-    <div class="navbar navbar-inverse navbar-fixed-top">
-    <div class="navbar-inner">
-    <div class="container">
-      <a class="brand" href="/">jonsowman</a>
-      <div class="nav-collapse collapse">
-                <ul class="nav">
-<li><a href="/">Home</a></li><li><a href="/electronics">Electronics</a></li><li><a href="/sgs">SGS Weather</a></li><li class="active"><a href="/apex">Apex</a></li><li><a href="/hab">HAB</a></li></ul>
-      </div>
-    </div>
-  </div>
-  </div>
-
-<div class="row">
-    <div class="container">
-        <ul class="breadcrumb">
-<li>
-<a href="/">Home</a>
-</li>
-<span class="separator">/</span>
-    <li>
-    <a href="/apex">Apex</a>
-<span class="separator">/</span></li>
-<li class="active">
-Apex I Kernel Dev Log
-</li>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex I Kernel Dev Log | Jon Sowman</title>
+<meta name="description" content="This is a log of the work I did on modifying the TS-7260&#x27;s kernel for use in the balloon payload. This took around two weeks of on and off work.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/apex/apex-i-kernel-devlog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="Apex I Kernel Dev Log | Jon Sowman">
+<meta property="og:description" content="This is a log of the work I did on modifying the TS-7260&#x27;s kernel for use in the balloon payload. This took around two weeks of on and off work.">
+<meta property="og:url" content="https://jonsowman.com/apex/apex-i-kernel-devlog.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/notes/" aria-current="page">Notes</a></li>
+<li><a href="/about/">About</a></li>
 </ul>
-    </div>
+</nav>
 </div>
-
-
-    <div class="container" id="top">
-      
-<div class="row">
-  <div class="span2">
-    <div class="well sidebar-nav">
-            <ul class="nav nav-list">
-    <li class="nav-header">Apex Projects</li>
-
-
-
-<li><a href="/apex/apex-i.html">Apex I</a></li><li><a href="/apex/apex-ii.html">Apex II</a></li>
-
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/apex/">Apex</a></li>
+<li aria-current="page">Apex I Kernel Dev Log</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="Apex Projects">
+<p class="side-title">Apex Projects</p>
+<ul>
+<li><a href="/apex/apex-i.html">Apex I</a></li>
+<li><a href="/apex/apex-ii.html">Apex II</a></li>
 </ul>
-    </div><!--well-->
-  </div><!--span-->
-  <div class="span10">
-      <h1>Apex I: Flight Computer Kernel Development Log</h1>
+</nav>
 
-<p><hr />
+</aside>
+<main id="main" class="prose">
+
+<h1 id="apex-i-flight-computer-kernel-development-log">Apex I: Flight Computer Kernel Development Log</h1>
+<p>
 This is a log of the work I did on modifying the TS-7260's kernel for use in
-the balloon payload. This took around two weeks of on and off work.<br /></p>
+the balloon payload. This took around two weeks of on and off work.</p>
 <p>After installing the Debian packages for libax25, ax25-tools and ax25-apps, and
 attempting to use the “/sbin/kissattach” utility to set up an AX.25 port on the
 flight computer to talk to the TNC, I got “Error setting line discipline. Are
@@ -110,7 +68,7 @@ you sure MKISS support is enabled in your kernel?” Predictably, it wasn’t. A
 such, a kernel recompile was in order. Helpfully, TS provide the source tarball
 for the 2.4.26-ts11 kernel – the default on the TS-7260 board. However, whilst
 compiling a kernel on the TS-7260 is possible, it is entirely impractical, as
-the board does not even have enough disk space to unpack the source.<br /></p>
+the board does not even have enough disk space to unpack the source.</p>
 <p>I had an old Ubuntu 7.04 disc lying around which I booted using an old Pentium
 3 desktop machine. I unpacked the source and located the default kernel
 configuration file for a TS-7260 board. This config had to be modified to
@@ -124,7 +82,7 @@ stating the libncurses5 dependency was not satisfied. After messing around with
 Synaptic Package Manager, I found this was already installed, and was at a loss
 for a while. A bit of Googling later, I found that I needed “libncurses5-dev”
 as well. After installing the version matching my libncurses5 version, “make
-menuconfig” worked.<br /></p>
+menuconfig” worked.</p>
 <p>After modifying the configuration, I attempted to “make vmlinux” which compiled
 an initial kernel. I also ran “make modules” with its appropriate options,
 although I initially attempted to use the modules from the default kernel. All
@@ -138,7 +96,7 @@ command “bootload vmlinux”, along with some extra command line options for t
 kernel. For some reason, however, the BOOTROM failed saying that the device
 node “/dev/sdcard0/disc0/part3” did not exist. I cannot understand why, as
 Debian booted from there perfectly with the default kernel, so the BOOTROM code
-could definitely access it.<br /></p>
+could definitely access it.</p>
 <p>After some more messing around, I decided to give up on “bootload” and to copy
 (dd) the new kernel to part1 of the SD card. In theory, this is where the
 kernel sits for a normal boot. The first problem was that Ubuntu 7.04 did not
@@ -153,7 +111,7 @@ setting for the bootloader. RC.D is then used for startup options in the
 operating system itself. This file seemed to show that before loading a kernel,
 the script checks for the file /boot/vmlinux.bin on part3. If that exists, the
 system boots that kernel instead of any other. I then did a new kernel compile
-and put vmlinux.bin in /boot. And it booted!<br /></p>
+and put vmlinux.bin in /boot. And it booted!</p>
 <p>It did, however, fail to load any modules, and so the system wasn’t really very
 useful: things like Ethernet, Serial and USB are all modular. I went back to
 the Ubuntu machine and ran “make modules MOD_INSTALL_PATH=/lib/modules”. This
@@ -168,37 +126,20 @@ to run this on the 2.6 Ubuntu kernel failed. Instead, I found a Perl script
 called depmod.pl, which is a cross platform module install script, including
 generation of modules.dep and modules.conf. Happily, this worked. I moved the
 modules from /lib/modules/kernel-2.4.26-ts11-hkr2/ to the relevant place on the
-SD card (/dev/sdcard0/disc0/part3/lib/modules/kernel-2.4.26-ts11-hkr2/).<br /></p>
+SD card (/dev/sdcard0/disc0/part3/lib/modules/kernel-2.4.26-ts11-hkr2/).</p>
 <p>I then put the SD card back into the flight computer and switched on the power.
 At last, the system booted into Debian with no warnings (or at least, none
 which mattered). Running the command “uname –r” showed the kernel version as
 2.4.26-ts11-hkr2. I appended the “hkr2” bit to differentiate between my own
 kernel versions. After “hhk1”, “hhk2”, “hkr1” and “hkx1”, the kernel that
-eventually completed a boot successfully was “hkr2”.<br /></p>  </div><!--span-->
-</div><!--row-->
-
-      <hr>
-      <footer>
-                <p>Created by <a href="http://jonsowman.com">Jon Sowman</a></p>
-              </footer>
-    </div> <!-- /container -->
-
-     
-    
-                    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.0/jquery.min.js"></script>
-    <script src="/media/js/libs/less.js" type="text/javascript"></script>
-    <script>window.jQuery || document.write('<script src="/media/js/libs/jquery-1.10.1.min.js">\x3C/script>')</script>
-    
-        <script src="/media/js/libs/bootstrap.min.js"></script>
-        
-        
-
-    <!--[if lt IE 7 ]>
-      <script src="/media/js/libs/dd_belatedpng.js"></script>
-      <script>DD_belatedPNG.fix('img, .png_bg'); // Fix any <img> or .png_bg bg-images. Also, please read goo.gl/mZiyb </script>
-    <![endif]-->
-
-
-
-      </body>
+eventually completed a boot successfully was “hkr2”.</p>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
 </html>

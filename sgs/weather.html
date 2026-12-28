@@ -1,150 +1,594 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-        <meta charset="">
-    <title>Weather Station | jonsowman</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Test description">
-    <meta name="author" content="">
-
-        <!--[if lt IE 9]>
-      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
-        <link href="/media/css/bootstrap.css" rel="stylesheet">
-    <style type="text/css">
-        body {
-            padding-top: 60px;
-            padding-bottom: 40px;
-        }
-        .sidebar-nav {
-            padding: 9px 0;
-        }
-
-        @media (max-width: 980px) {
-            /* Enable use of
-            floated navbar
-            text */
-            .navbar-text.pull-right
-            {
-                float:
-                none;
-                padding-left:
-                5px;
-                padding-right:
-                5px;
-            }
-        }
-    </style>
-    <link href="/media/css/variables.less" rel="stylesheet">
-    <link href="/media/css/bootswatch.less" rel="stylesheet">
-    <link href="/media/css/hexoc.css" rel="stylesheet">
-        
-            <link rel="shortcut icon" href="/media/img/favicon.ico">
-    <link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/media/img/appleimgim-touch-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/media/img/apple-touch-icon-114x114.png">
-        
-        
-                  </head>
-
-  <body class="weather">
-
-    <div class="navbar navbar-inverse navbar-fixed-top">
-    <div class="navbar-inner">
-    <div class="container">
-      <a class="brand" href="/">jonsowman</a>
-      <div class="nav-collapse collapse">
-                <ul class="nav">
-<li><a href="/">Home</a></li><li><a href="/electronics">Electronics</a></li><li class="active"><a href="/sgs">SGS Weather</a></li><li><a href="/apex">Apex</a></li><li><a href="/hab">HAB</a></li></ul>
-      </div>
-    </div>
-  </div>
-  </div>
-
-<div class="row">
-    <div class="container">
-        <ul class="breadcrumb">
-<li>
-<a href="/">Home</a>
-</li>
-<span class="separator">/</span>
-    <li>
-    <a href="/sgs">Sgs</a>
-<span class="separator">/</span></li>
-<li class="active">
-Weather Station
-</li>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGS Weather Station Archive | Jon Sowman</title>
+<meta name="description" content="Archive statistics, charts and monthly summaries from the SGS Weather Station, logging 72,294 readings on a school roof between 2008 and 2010.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/sgs/weather.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="SGS Weather Station Archive | Jon Sowman">
+<meta property="og:description" content="Archive statistics, charts and monthly summaries from the SGS Weather Station, logging 72,294 readings on a school roof between 2008 and 2010.">
+<meta property="og:url" content="https://jonsowman.com/sgs/weather.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/" aria-current="page">Projects</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/about/">About</a></li>
 </ul>
-    </div>
+</nav>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/sgs/">Sgs</a></li>
+<li aria-current="page">Weather Station</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="SGS Weather Projects">
+<p class="side-title">SGS Weather Projects</p>
+<ul>
+<li><a href="/sgs/weather.html" class="active" aria-current="page">Weather Station</a></li>
+<li><a href="/sgs/wxsat.html">Satellite Receiver</a></li>
+</ul>
+</nav>
+<nav class="toc" aria-label="On this page">
+<p class="side-title">On this page</p>
+<ul>
+<li class="toc-h2"><a href="#archive">The archive in numbers</a></li>
+<li class="toc-h2"><a href="#temperature">Temperature</a></li>
+<li class="toc-h3"><a href="#daily-cycle">The daily cycle</a></li>
+<li class="toc-h2"><a href="#wind">Wind</a></li>
+<li class="toc-h2"><a href="#pressure">Pressure</a></li>
+<li class="toc-h2"><a href="#monthly">Monthly summary</a></li>
+<li class="toc-h2"><a href="#data-notes">Data notes</a></li>
+<li class="toc-h2"><a href="#history">Station history</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="prose">
+<details class="toc-inline">
+<summary>On this page</summary>
+<ul>
+<li class="toc-h2"><a href="#archive">The archive in numbers</a></li>
+<li class="toc-h2"><a href="#temperature">Temperature</a></li>
+<li class="toc-h3"><a href="#daily-cycle">The daily cycle</a></li>
+<li class="toc-h2"><a href="#wind">Wind</a></li>
+<li class="toc-h2"><a href="#pressure">Pressure</a></li>
+<li class="toc-h2"><a href="#monthly">Monthly summary</a></li>
+<li class="toc-h2"><a href="#data-notes">Data notes</a></li>
+<li class="toc-h2"><a href="#history">Station history</a></li>
+</ul>
+</details>
+<h1 id="sgs-weather-station">SGS Weather Station</h1>
+<p class="lede">A school weather station built at Sutton Grammar School with Matt Brejza and Ben Oxley, logging data until it was taken offline in 2011.</p>
+<p><strong>On 1st March 2011 the SGS Weather Station was taken offline permanently.</strong> The surviving archive contains 72,294 readings logged between 17 March 2008 and 30 September 2010; the charts and tables below explore them. More technical detail is on the <a href="/sgs/weatherdocs.html">documentation page</a>.</p>
+
+<h2 id="archive">The archive in numbers</h2>
+<p>The data is a record of two and a half years on the roof at Sutton Grammar School: 72,294 archived readings across 928 calendar days, exported from the station&rsquo;s MySQL database into 28 monthly CSV files. Coverage is uneven &mdash; temperature stops in April 2010, three winter months are missing, and the wind and rain sensors were intermittent &mdash; so each summary below uses the part of the record where that sensor was working.</p>
+<div class="stat-grid">
+<div class="stat-card"><span class="stat-value">72,294</span><span class="stat-label">Archived readings</span><span class="stat-detail">in 28 monthly CSV files</span></div>
+<div class="stat-card"><span class="stat-value">928</span><span class="stat-label">Days in the archive</span><span class="stat-detail">17 Mar 2008 &ndash; 30 Sep 2010</span></div>
+<div class="stat-card"><span class="stat-value">52,700</span><span class="stat-label">Valid temperature readings</span><span class="stat-detail">across 589 days</span></div>
+<div class="stat-card"><span class="stat-value">12.3<span class="unit"> °C</span></span><span class="stat-label">Mean temperature</span><span class="stat-detail">median 12.0 °C</span></div>
+<div class="stat-card"><span class="stat-value">−7.3<span class="unit"> °C</span></span><span class="stat-label">Coldest reading</span><span class="stat-detail">6 Jan 2009, 04:59</span></div>
+<div class="stat-card"><span class="stat-value">40.1<span class="unit"> °C</span></span><span class="stat-label">Warmest logged reading</span><span class="stat-detail">30 Jun 2009, 14:45</span></div>
+<div class="stat-card"><span class="stat-value">61.4<span class="unit"> mph</span></span><span class="stat-label">Strongest wind sample</span><span class="stat-detail">26 May 2008, 12:45</span></div>
+<div class="stat-card"><span class="stat-value">1,041.2<span class="unit"> hPa</span></span><span class="stat-label">Highest pressure</span><span class="stat-detail">26 Dec 2008, 21:44</span></div>
 </div>
 
+<figure class="chart">
+<div class="chart-head"><p class="chart-title">Sensor coverage &middot; days with data each month</p><span class="chart-unit">Mar 2008 &ndash; Sep 2010</span></div>
+<div class="chart-scroll wide">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 144" role="img" aria-labelledby="coveragechart-title coveragechart-desc">
+<title id="coveragechart-title">Sensor coverage by month for the SGS Weather Station archive</title>
+<desc id="coveragechart-desc">Heatmap of days in each month with valid data for temperature, pressure, wind and the lux sensor.</desc>
 
-    <div class="container" id="top">
-      
-<div class="row">
-  <div class="span2">
-    <div class="well sidebar-nav">
-            <ul class="nav nav-list">
-    <li class="nav-header">SGS Weather Projects</li>
+<text class="cov-year" x="221.0" y="16" text-anchor="middle">2008</text>
+<text class="cov-year" x="460.9" y="16" text-anchor="middle">2009</text>
+<line class="c-grid-soft" x1="330.1" y1="24" x2="330.1" y2="136.0" />
+<text class="cov-year" x="689.9" y="16" text-anchor="middle">2010</text>
+<line class="c-grid-soft" x1="591.7" y1="24" x2="591.7" y2="136.0" />
+<text class="cov-row-label" x="103" y="45.5" text-anchor="end">Temperature</text>
+<rect class="cov cov-2" x="113.1" y="30.0" width="19.6" height="23.0" rx="3"><title>Mar 2008 · Temperature: 48% of days with data</title></rect>
+<rect class="cov cov-4" x="134.9" y="30.0" width="19.6" height="23.0" rx="3"><title>Apr 2008 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="156.7" y="30.0" width="19.6" height="23.0" rx="3"><title>May 2008 · Temperature: 97% of days with data</title></rect>
+<rect class="cov cov-4" x="178.5" y="30.0" width="19.6" height="23.0" rx="3"><title>Jun 2008 · Temperature: 80% of days with data</title></rect>
+<rect class="cov cov-4" x="200.3" y="30.0" width="19.6" height="23.0" rx="3"><title>Jul 2008 · Temperature: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="222.1" y="30.0" width="19.6" height="23.0" rx="3"><title>Aug 2008 · Temperature: 39% of days with data</title></rect>
+<rect class="cov cov-4" x="243.9" y="30.0" width="19.6" height="23.0" rx="3"><title>Sep 2008 · Temperature: 83% of days with data</title></rect>
+<rect class="cov cov-4" x="265.7" y="30.0" width="19.6" height="23.0" rx="3"><title>Oct 2008 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="287.6" y="30.0" width="19.6" height="23.0" rx="3"><title>Nov 2008 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="309.4" y="30.0" width="19.6" height="23.0" rx="3"><title>Dec 2008 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="331.2" y="30.0" width="19.6" height="23.0" rx="3"><title>Jan 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="353.0" y="30.0" width="19.6" height="23.0" rx="3"><title>Feb 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="374.8" y="30.0" width="19.6" height="23.0" rx="3"><title>Mar 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="396.6" y="30.0" width="19.6" height="23.0" rx="3"><title>Apr 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="418.4" y="30.0" width="19.6" height="23.0" rx="3"><title>May 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="440.2" y="30.0" width="19.6" height="23.0" rx="3"><title>Jun 2009 · Temperature: 97% of days with data</title></rect>
+<rect class="cov cov-4" x="462.0" y="30.0" width="19.6" height="23.0" rx="3"><title>Jul 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="483.8" y="30.0" width="19.6" height="23.0" rx="3"><title>Aug 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="505.6" y="30.0" width="19.6" height="23.0" rx="3"><title>Sep 2009 · Temperature: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="527.4" y="30.0" width="19.6" height="23.0" rx="3"><title>Oct 2009 · Temperature: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="549.2" y="30.0" width="19.6" height="23.0" rx="3"><title>Nov 2009 · Temperature: 33% of days with data</title></rect>
+<rect class="cov cov-0" x="571.0" y="30.0" width="19.6" height="23.0" rx="3"><title>Dec 2009 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="592.8" y="30.0" width="19.6" height="23.0" rx="3"><title>Jan 2010 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="614.6" y="30.0" width="19.6" height="23.0" rx="3"><title>Feb 2010 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="636.5" y="30.0" width="19.6" height="23.0" rx="3"><title>Mar 2010 · Temperature: 3% of days with data</title></rect>
+<rect class="cov cov-3" x="658.3" y="30.0" width="19.6" height="23.0" rx="3"><title>Apr 2010 · Temperature: 70% of days with data</title></rect>
+<rect class="cov cov-1" x="680.1" y="30.0" width="19.6" height="23.0" rx="3"><title>May 2010 · Temperature: 3% of days with data</title></rect>
+<rect class="cov cov-0" x="701.9" y="30.0" width="19.6" height="23.0" rx="3"><title>Jun 2010 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="723.7" y="30.0" width="19.6" height="23.0" rx="3"><title>Jul 2010 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="745.5" y="30.0" width="19.6" height="23.0" rx="3"><title>Aug 2010 · Temperature: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="767.3" y="30.0" width="19.6" height="23.0" rx="3"><title>Sep 2010 · Temperature: 0% of days with data</title></rect>
+<text class="cov-row-label" x="103" y="72.5" text-anchor="end">Pressure</text>
+<rect class="cov cov-0" x="113.1" y="57.0" width="19.6" height="23.0" rx="3"><title>Mar 2008 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="134.9" y="57.0" width="19.6" height="23.0" rx="3"><title>Apr 2008 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="156.7" y="57.0" width="19.6" height="23.0" rx="3"><title>May 2008 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="178.5" y="57.0" width="19.6" height="23.0" rx="3"><title>Jun 2008 · Pressure: 10% of days with data</title></rect>
+<rect class="cov cov-4" x="200.3" y="57.0" width="19.6" height="23.0" rx="3"><title>Jul 2008 · Pressure: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="222.1" y="57.0" width="19.6" height="23.0" rx="3"><title>Aug 2008 · Pressure: 39% of days with data</title></rect>
+<rect class="cov cov-4" x="243.9" y="57.0" width="19.6" height="23.0" rx="3"><title>Sep 2008 · Pressure: 83% of days with data</title></rect>
+<rect class="cov cov-4" x="265.7" y="57.0" width="19.6" height="23.0" rx="3"><title>Oct 2008 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="287.6" y="57.0" width="19.6" height="23.0" rx="3"><title>Nov 2008 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="309.4" y="57.0" width="19.6" height="23.0" rx="3"><title>Dec 2008 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="331.2" y="57.0" width="19.6" height="23.0" rx="3"><title>Jan 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="353.0" y="57.0" width="19.6" height="23.0" rx="3"><title>Feb 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="374.8" y="57.0" width="19.6" height="23.0" rx="3"><title>Mar 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="396.6" y="57.0" width="19.6" height="23.0" rx="3"><title>Apr 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="418.4" y="57.0" width="19.6" height="23.0" rx="3"><title>May 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="440.2" y="57.0" width="19.6" height="23.0" rx="3"><title>Jun 2009 · Pressure: 97% of days with data</title></rect>
+<rect class="cov cov-4" x="462.0" y="57.0" width="19.6" height="23.0" rx="3"><title>Jul 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="483.8" y="57.0" width="19.6" height="23.0" rx="3"><title>Aug 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="505.6" y="57.0" width="19.6" height="23.0" rx="3"><title>Sep 2009 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="527.4" y="57.0" width="19.6" height="23.0" rx="3"><title>Oct 2009 · Pressure: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="549.2" y="57.0" width="19.6" height="23.0" rx="3"><title>Nov 2009 · Pressure: 33% of days with data</title></rect>
+<rect class="cov cov-0" x="571.0" y="57.0" width="19.6" height="23.0" rx="3"><title>Dec 2009 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="592.8" y="57.0" width="19.6" height="23.0" rx="3"><title>Jan 2010 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="614.6" y="57.0" width="19.6" height="23.0" rx="3"><title>Feb 2010 · Pressure: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="636.5" y="57.0" width="19.6" height="23.0" rx="3"><title>Mar 2010 · Pressure: 3% of days with data</title></rect>
+<rect class="cov cov-4" x="658.3" y="57.0" width="19.6" height="23.0" rx="3"><title>Apr 2010 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="680.1" y="57.0" width="19.6" height="23.0" rx="3"><title>May 2010 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="701.9" y="57.0" width="19.6" height="23.0" rx="3"><title>Jun 2010 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="723.7" y="57.0" width="19.6" height="23.0" rx="3"><title>Jul 2010 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="745.5" y="57.0" width="19.6" height="23.0" rx="3"><title>Aug 2010 · Pressure: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="767.3" y="57.0" width="19.6" height="23.0" rx="3"><title>Sep 2010 · Pressure: 100% of days with data</title></rect>
+<text class="cov-row-label" x="103" y="99.5" text-anchor="end">Wind</text>
+<rect class="cov cov-2" x="113.1" y="84.0" width="19.6" height="23.0" rx="3"><title>Mar 2008 · Wind: 48% of days with data</title></rect>
+<rect class="cov cov-4" x="134.9" y="84.0" width="19.6" height="23.0" rx="3"><title>Apr 2008 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="156.7" y="84.0" width="19.6" height="23.0" rx="3"><title>May 2008 · Wind: 84% of days with data</title></rect>
+<rect class="cov cov-4" x="178.5" y="84.0" width="19.6" height="23.0" rx="3"><title>Jun 2008 · Wind: 77% of days with data</title></rect>
+<rect class="cov cov-4" x="200.3" y="84.0" width="19.6" height="23.0" rx="3"><title>Jul 2008 · Wind: 87% of days with data</title></rect>
+<rect class="cov cov-2" x="222.1" y="84.0" width="19.6" height="23.0" rx="3"><title>Aug 2008 · Wind: 39% of days with data</title></rect>
+<rect class="cov cov-4" x="243.9" y="84.0" width="19.6" height="23.0" rx="3"><title>Sep 2008 · Wind: 83% of days with data</title></rect>
+<rect class="cov cov-4" x="265.7" y="84.0" width="19.6" height="23.0" rx="3"><title>Oct 2008 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="287.6" y="84.0" width="19.6" height="23.0" rx="3"><title>Nov 2008 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="309.4" y="84.0" width="19.6" height="23.0" rx="3"><title>Dec 2008 · Wind: 97% of days with data</title></rect>
+<rect class="cov cov-4" x="331.2" y="84.0" width="19.6" height="23.0" rx="3"><title>Jan 2009 · Wind: 90% of days with data</title></rect>
+<rect class="cov cov-4" x="353.0" y="84.0" width="19.6" height="23.0" rx="3"><title>Feb 2009 · Wind: 96% of days with data</title></rect>
+<rect class="cov cov-4" x="374.8" y="84.0" width="19.6" height="23.0" rx="3"><title>Mar 2009 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="396.6" y="84.0" width="19.6" height="23.0" rx="3"><title>Apr 2009 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="418.4" y="84.0" width="19.6" height="23.0" rx="3"><title>May 2009 · Wind: 100% of days with data</title></rect>
+<rect class="cov cov-3" x="440.2" y="84.0" width="19.6" height="23.0" rx="3"><title>Jun 2009 · Wind: 73% of days with data</title></rect>
+<rect class="cov cov-4" x="462.0" y="84.0" width="19.6" height="23.0" rx="3"><title>Jul 2009 · Wind: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="483.8" y="84.0" width="19.6" height="23.0" rx="3"><title>Aug 2009 · Wind: 45% of days with data</title></rect>
+<rect class="cov cov-1" x="505.6" y="84.0" width="19.6" height="23.0" rx="3"><title>Sep 2009 · Wind: 23% of days with data</title></rect>
+<rect class="cov cov-1" x="527.4" y="84.0" width="19.6" height="23.0" rx="3"><title>Oct 2009 · Wind: 19% of days with data</title></rect>
+<rect class="cov cov-0" x="549.2" y="84.0" width="19.6" height="23.0" rx="3"><title>Nov 2009 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="571.0" y="84.0" width="19.6" height="23.0" rx="3"><title>Dec 2009 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="592.8" y="84.0" width="19.6" height="23.0" rx="3"><title>Jan 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="614.6" y="84.0" width="19.6" height="23.0" rx="3"><title>Feb 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="636.5" y="84.0" width="19.6" height="23.0" rx="3"><title>Mar 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="658.3" y="84.0" width="19.6" height="23.0" rx="3"><title>Apr 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="680.1" y="84.0" width="19.6" height="23.0" rx="3"><title>May 2010 · Wind: 16% of days with data</title></rect>
+<rect class="cov cov-3" x="701.9" y="84.0" width="19.6" height="23.0" rx="3"><title>Jun 2010 · Wind: 53% of days with data</title></rect>
+<rect class="cov cov-0" x="723.7" y="84.0" width="19.6" height="23.0" rx="3"><title>Jul 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="745.5" y="84.0" width="19.6" height="23.0" rx="3"><title>Aug 2010 · Wind: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="767.3" y="84.0" width="19.6" height="23.0" rx="3"><title>Sep 2010 · Wind: 0% of days with data</title></rect>
+<text class="cov-row-label" x="103" y="126.5" text-anchor="end">Lux</text>
+<rect class="cov cov-0" x="113.1" y="111.0" width="19.6" height="23.0" rx="3"><title>Mar 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="134.9" y="111.0" width="19.6" height="23.0" rx="3"><title>Apr 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="156.7" y="111.0" width="19.6" height="23.0" rx="3"><title>May 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="178.5" y="111.0" width="19.6" height="23.0" rx="3"><title>Jun 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="200.3" y="111.0" width="19.6" height="23.0" rx="3"><title>Jul 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="222.1" y="111.0" width="19.6" height="23.0" rx="3"><title>Aug 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="243.9" y="111.0" width="19.6" height="23.0" rx="3"><title>Sep 2008 · Lux: 17% of days with data</title></rect>
+<rect class="cov cov-2" x="265.7" y="111.0" width="19.6" height="23.0" rx="3"><title>Oct 2008 · Lux: 35% of days with data</title></rect>
+<rect class="cov cov-1" x="287.6" y="111.0" width="19.6" height="23.0" rx="3"><title>Nov 2008 · Lux: 3% of days with data</title></rect>
+<rect class="cov cov-0" x="309.4" y="111.0" width="19.6" height="23.0" rx="3"><title>Dec 2008 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-2" x="331.2" y="111.0" width="19.6" height="23.0" rx="3"><title>Jan 2009 · Lux: 35% of days with data</title></rect>
+<rect class="cov cov-1" x="353.0" y="111.0" width="19.6" height="23.0" rx="3"><title>Feb 2009 · Lux: 4% of days with data</title></rect>
+<rect class="cov cov-1" x="374.8" y="111.0" width="19.6" height="23.0" rx="3"><title>Mar 2009 · Lux: 6% of days with data</title></rect>
+<rect class="cov cov-1" x="396.6" y="111.0" width="19.6" height="23.0" rx="3"><title>Apr 2009 · Lux: 3% of days with data</title></rect>
+<rect class="cov cov-1" x="418.4" y="111.0" width="19.6" height="23.0" rx="3"><title>May 2009 · Lux: 3% of days with data</title></rect>
+<rect class="cov cov-0" x="440.2" y="111.0" width="19.6" height="23.0" rx="3"><title>Jun 2009 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-3" x="462.0" y="111.0" width="19.6" height="23.0" rx="3"><title>Jul 2009 · Lux: 58% of days with data</title></rect>
+<rect class="cov cov-4" x="483.8" y="111.0" width="19.6" height="23.0" rx="3"><title>Aug 2009 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="505.6" y="111.0" width="19.6" height="23.0" rx="3"><title>Sep 2009 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="527.4" y="111.0" width="19.6" height="23.0" rx="3"><title>Oct 2009 · Lux: 90% of days with data</title></rect>
+<rect class="cov cov-2" x="549.2" y="111.0" width="19.6" height="23.0" rx="3"><title>Nov 2009 · Lux: 33% of days with data</title></rect>
+<rect class="cov cov-0" x="571.0" y="111.0" width="19.6" height="23.0" rx="3"><title>Dec 2009 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="592.8" y="111.0" width="19.6" height="23.0" rx="3"><title>Jan 2010 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-0" x="614.6" y="111.0" width="19.6" height="23.0" rx="3"><title>Feb 2010 · Lux: 0% of days with data</title></rect>
+<rect class="cov cov-1" x="636.5" y="111.0" width="19.6" height="23.0" rx="3"><title>Mar 2010 · Lux: 3% of days with data</title></rect>
+<rect class="cov cov-4" x="658.3" y="111.0" width="19.6" height="23.0" rx="3"><title>Apr 2010 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="680.1" y="111.0" width="19.6" height="23.0" rx="3"><title>May 2010 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="701.9" y="111.0" width="19.6" height="23.0" rx="3"><title>Jun 2010 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="723.7" y="111.0" width="19.6" height="23.0" rx="3"><title>Jul 2010 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="745.5" y="111.0" width="19.6" height="23.0" rx="3"><title>Aug 2010 · Lux: 100% of days with data</title></rect>
+<rect class="cov cov-4" x="767.3" y="111.0" width="19.6" height="23.0" rx="3"><title>Sep 2010 · Lux: 100% of days with data</title></rect>
+</svg>
+</div>
+<figcaption><strong>What each sensor actually recorded.</strong> Columns are the 31 calendar months from March 2008 to September 2010; darker cells mean a larger share of that month&rsquo;s days had at least one valid reading. Pressure begins on 24 June 2008, the lux sensor only runs reliably from July 2009, and the blank months are absent from the archive.</figcaption>
+</figure>
 
+<p>The station was designed to sample every 15 minutes, which works out at around 96 readings a day; the archive&rsquo;s 928-day span would hold roughly 89,000 samples if no data were missing. In practice the retained files hold 72,294 readings, concentrated in the first two summers and the final spring. Everything below uses the original archive timestamps converted to local time.</p>
 
-<li class="active"><a href="/sgs/weather.html">Weather Station</a></li><li><a href="/sgs/wxsat.html">Satellite Receiver</a></li>
+<h2 id="temperature">Temperature</h2>
+<p>Temperature has the longest clean seasonal run: 52,700 valid readings across 589 days, from March 2008 until the sensor failed on 21 April 2010. The seasonal swing is clear &mdash; the coldest month was January 2009 (mean 3.2 °C) and the warmest was August 2009 (mean 19.6 °C). The coldest reading was −7.3 °C at 04:59 on 6 January 2009; the warmest logged value was 40.1 °C on 30 June 2009.</p>
 
+<figure class="chart">
+<div class="chart-head"><p class="chart-title">Temperature &middot; daily range and 30-day mean</p><span class="chart-unit">°C</span></div>
+<div class="chart-scroll wide">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="tempchart-title tempchart-desc">
+<title id="tempchart-title">Daily temperature at the SGS Weather Station, March 2008 to April 2010</title>
+<desc id="tempchart-desc">Shaded band shows daily minimum and maximum temperature; the line shows the 30-day centred mean of daily means.</desc>
 
+<line class="c-grid" x1="44" y1="288.0" x2="786" y2="288.0" />
+<text x="37" y="292.0" text-anchor="end">−10</text>
+<line class="c-zero" x1="44" y1="238.9" x2="786" y2="238.9" />
+<text x="37" y="242.9" text-anchor="end">0</text>
+<line class="c-grid" x1="44" y1="189.8" x2="786" y2="189.8" />
+<text x="37" y="193.8" text-anchor="end">10</text>
+<line class="c-grid" x1="44" y1="140.7" x2="786" y2="140.7" />
+<text x="37" y="144.7" text-anchor="end">20</text>
+<line class="c-grid" x1="44" y1="91.6" x2="786" y2="91.6" />
+<text x="37" y="95.6" text-anchor="end">30</text>
+<line class="c-grid" x1="44" y1="42.5" x2="786" y2="42.5" />
+<text x="37" y="46.5" text-anchor="end">40</text>
+<line class="c-grid-soft" x1="68.4" y1="18" x2="68.4" y2="288" />
+<text x="68.4" y="309" text-anchor="middle">Apr 08</text>
+<line class="c-grid-soft" x1="139.9" y1="18" x2="139.9" y2="288" />
+<text x="139.9" y="309" text-anchor="middle">Jul 08</text>
+<line class="c-grid-soft" x1="212.2" y1="18" x2="212.2" y2="288" />
+<text x="212.2" y="309" text-anchor="middle">Oct 08</text>
+<line class="c-grid-soft" x1="284.5" y1="18" x2="284.5" y2="288" />
+<text x="284.5" y="309" text-anchor="middle">Jan 09</text>
+<line class="c-grid-soft" x1="355.3" y1="18" x2="355.3" y2="288" />
+<text x="355.3" y="309" text-anchor="middle">Apr 09</text>
+<line class="c-grid-soft" x1="426.8" y1="18" x2="426.8" y2="288" />
+<text x="426.8" y="309" text-anchor="middle">Jul 09</text>
+<line class="c-grid-soft" x1="499.1" y1="18" x2="499.1" y2="288" />
+<text x="499.1" y="309" text-anchor="middle">Oct 09</text>
+<line class="c-grid-soft" x1="571.4" y1="18" x2="571.4" y2="288" />
+<text x="571.4" y="309" text-anchor="middle">Jan 10</text>
+<line class="c-grid-soft" x1="642.2" y1="18" x2="642.2" y2="288" />
+<text x="642.2" y="309" text-anchor="middle">Apr 10</text>
+<line class="c-grid-soft" x1="713.7" y1="18" x2="713.7" y2="288" />
+<text x="713.7" y="309" text-anchor="middle">Jul 10</text>
+<line class="c-grid-soft" x1="786.0" y1="18" x2="786.0" y2="288" />
+<text x="786.0" y="309" text-anchor="end">Oct 10</text>
+<path class="t-band" d="M 56.6 193.5 L 57.4 196.3 L 58.1 186.1 L 58.9 179.7 L 59.7 181.8 L 60.5 201.5 L 61.3 214.4 L 62.1 207.6 L 62.9 198.1 L 63.7 146.9 L 64.4 158.2 L 65.2 169.6 L 66.0 167.4 L 66.8 142.6 L 67.6 156.1 L 68.4 143.2 L 69.2 169.3 L 69.9 147.8 L 70.7 128.5 L 71.5 178.8 L 72.3 210.7 L 73.1 163.7 L 73.9 143.2 L 74.7 131.8 L 75.4 139.5 L 76.2 152.1 L 77.0 149.9 L 77.8 151.2 L 78.6 155.5 L 79.4 126.0 L 80.2 151.2 L 80.9 171.7 L 81.7 183.1 L 82.5 192.3 L 83.3 145.0 L 84.1 153.9 L 84.9 119.2 L 85.7 125.4 L 86.4 144.4 L 87.2 129.7 L 88.0 107.9 L 88.8 119.2 L 89.6 136.1 L 90.4 156.4 L 91.2 183.7 L 92.7 82.1 L 93.5 102.1 L 94.3 122.6 L 95.1 80.9 L 95.9 115.3 L 96.7 109.1 L 97.4 93.5 L 98.2 72.3 L 99.0 72.6 L 99.8 79.7 L 100.6 90.7 L 101.4 99.6 L 102.2 105.4 L 103.0 164.3 L 103.7 170.2 L 104.5 168.0 L 105.3 128.2 L 106.1 137.6 L 106.9 120.8 L 107.7 107.3 L 108.5 105.1 L 109.2 110.6 L 110.0 107.6 L 110.8 85.8 L 111.6 174.8 L 112.4 114.0 L 113.2 141.7 L 114.0 93.5 L 114.7 127.5 L 115.5 93.8 L 116.3 126.0 L 117.1 135.8 L 117.9 155.2 L 118.7 86.4 L 119.5 75.4 L 120.2 125.4 L 121.0 111.3 L 121.8 75.4 L 122.6 54.2 L 123.4 80.6 L 124.2 109.8 L 125.0 141.0 L 125.7 127.5 L 126.5 105.1 L 127.3 111.0 L 128.1 91.6 L 128.9 89.8 L 129.7 128.7 L 130.5 109.4 L 131.2 131.5 L 131.2 134.6 L 130.5 175.1 L 129.7 185.2 L 128.9 195.0 L 128.1 202.1 L 127.3 195.0 L 126.5 187.7 L 125.7 207.9 L 125.0 190.1 L 124.2 186.7 L 123.4 168.3 L 122.6 185.8 L 121.8 167.1 L 121.0 189.2 L 120.2 192.6 L 119.5 198.4 L 118.7 184.3 L 117.9 186.7 L 117.1 190.1 L 116.3 175.1 L 115.5 183.7 L 114.7 180.0 L 114.0 199.9 L 113.2 187.4 L 112.4 189.8 L 111.6 184.9 L 110.8 182.7 L 110.0 181.8 L 109.2 182.5 L 108.5 213.7 L 107.7 220.2 L 106.9 232.8 L 106.1 233.1 L 105.3 205.8 L 104.5 197.8 L 103.7 189.8 L 103.0 192.6 L 102.2 190.4 L 101.4 187.4 L 100.6 192.6 L 99.8 192.6 L 99.0 176.0 L 98.2 158.2 L 97.4 187.7 L 96.7 170.8 L 95.9 146.9 L 95.1 144.7 L 94.3 146.9 L 93.5 154.5 L 92.7 146.9 L 91.2 213.4 L 90.4 212.8 L 89.6 204.2 L 88.8 193.5 L 88.0 197.5 L 87.2 203.3 L 86.4 211.0 L 85.7 212.2 L 84.9 219.9 L 84.1 200.2 L 83.3 199.0 L 82.5 205.8 L 81.7 214.1 L 80.9 223.3 L 80.2 220.8 L 79.4 239.2 L 78.6 221.7 L 77.8 221.7 L 77.0 219.6 L 76.2 222.0 L 75.4 236.5 L 74.7 239.8 L 73.9 252.4 L 73.1 246.0 L 72.3 238.0 L 71.5 223.3 L 70.7 194.7 L 69.9 198.4 L 69.2 201.2 L 68.4 208.5 L 67.6 214.4 L 66.8 211.0 L 66.0 219.3 L 65.2 215.6 L 64.4 229.1 L 63.7 215.0 L 62.9 237.7 L 62.1 242.3 L 61.3 252.1 L 60.5 243.8 L 59.7 223.3 L 58.9 236.1 L 58.1 232.5 L 57.4 233.7 L 56.6 230.3 Z" />
+<path class="t-band" d="M 133.6 89.8 L 134.4 110.3 L 135.2 113.4 L 135.2 182.7 L 134.4 190.4 L 133.6 176.6 Z" />
+<path class="t-band" d="M 143.8 157.9 L 144.6 126.9 L 145.4 118.3 L 146.2 151.1 L 147.0 109.8 L 147.8 90.7 L 148.5 120.5 L 149.3 101.2 L 150.1 90.1 L 150.9 89.8 L 151.7 107.3 L 152.5 119.9 L 153.3 130.6 L 154.0 109.4 L 154.8 128.7 L 155.6 109.8 L 156.4 89.5 L 157.2 78.7 L 158.0 79.1 L 158.8 83.6 L 159.5 63.4 L 160.3 51.4 L 161.1 70.8 L 161.9 100.2 L 162.7 68.3 L 163.5 91.0 L 164.3 99.3 L 165.0 93.2 L 165.8 113.1 L 166.6 115.9 L 167.4 137.3 L 168.2 72.0 L 169.0 93.5 L 169.8 132.1 L 170.5 126.0 L 171.3 100.2 L 172.1 118.9 L 172.9 133.1 L 172.9 170.8 L 172.1 168.7 L 171.3 171.7 L 170.5 175.4 L 169.8 167.1 L 169.0 161.0 L 168.2 153.6 L 167.4 176.3 L 166.6 184.3 L 165.8 172.6 L 165.0 161.6 L 164.3 168.7 L 163.5 163.4 L 162.7 172.0 L 161.9 167.4 L 161.1 167.1 L 160.3 158.8 L 159.5 159.4 L 158.8 168.0 L 158.0 171.4 L 157.2 158.8 L 156.4 194.7 L 155.6 191.0 L 154.8 192.6 L 154.0 169.9 L 153.3 171.1 L 152.5 171.4 L 151.7 167.7 L 150.9 156.0 L 150.1 184.6 L 149.3 193.5 L 148.5 189.5 L 147.8 181.5 L 147.0 180.3 L 146.2 186.4 L 145.4 176.6 L 144.6 178.5 L 143.8 175.4 Z" />
+<path class="t-band" d="M 191.0 140.7 L 191.8 147.5 L 192.6 139.5 L 193.3 157.6 L 194.1 125.4 L 194.9 131.5 L 195.7 126.6 L 196.5 132.4 L 197.3 105.4 L 198.1 108.5 L 198.8 127.8 L 199.6 134.0 L 200.4 130.0 L 201.2 140.4 L 202.0 123.5 L 202.8 107.6 L 203.6 99.9 L 204.3 110.3 L 205.1 121.7 L 205.9 134.0 L 206.7 150.5 L 207.5 115.5 L 208.3 170.8 L 208.3 213.7 L 207.5 189.5 L 206.7 178.5 L 205.9 185.2 L 205.1 210.4 L 204.3 210.4 L 203.6 215.0 L 202.8 217.4 L 202.0 209.2 L 201.2 195.7 L 200.4 203.9 L 199.6 201.8 L 198.8 194.4 L 198.1 196.9 L 197.3 192.9 L 196.5 176.6 L 195.7 183.4 L 194.9 182.7 L 194.1 179.4 L 193.3 174.8 L 192.6 178.1 L 191.8 175.4 L 191.0 174.5 Z" />
+<path class="t-band" d="M 210.6 123.8 L 211.4 158.2 L 212.2 155.2 L 213.0 150.3 L 213.8 165.3 L 214.6 146.9 L 215.4 147.8 L 216.1 131.8 L 216.9 140.4 L 217.7 120.8 L 218.5 122.6 L 219.3 126.0 L 220.1 122.3 L 220.9 111.3 L 221.6 141.3 L 222.4 148.4 L 223.2 153.0 L 224.0 154.5 L 224.8 143.8 L 225.6 147.2 L 226.4 153.3 L 227.1 157.6 L 227.9 156.7 L 228.7 154.5 L 229.5 146.9 L 230.3 161.0 L 231.1 150.3 L 231.9 167.1 L 232.6 170.2 L 233.4 177.5 L 234.2 176.3 L 235.0 187.7 L 235.8 179.7 L 236.6 198.1 L 237.4 169.5 L 238.1 186.1 L 238.9 174.8 L 239.7 180.6 L 240.5 184.0 L 241.3 170.2 L 242.1 175.7 L 242.9 179.1 L 243.6 176.9 L 244.4 176.3 L 245.2 175.4 L 246.0 184.9 L 246.8 152.7 L 247.6 151.1 L 248.4 167.4 L 249.2 191.6 L 249.9 182.5 L 250.7 168.3 L 251.5 162.8 L 252.3 182.5 L 253.1 197.2 L 253.9 203.6 L 254.7 205.1 L 255.4 199.6 L 256.2 195.0 L 257.0 171.1 L 257.8 198.4 L 258.6 216.8 L 259.4 211.3 L 260.2 209.2 L 260.9 195.7 L 261.7 226.9 L 262.5 184.6 L 263.3 192.3 L 264.1 192.3 L 264.9 193.5 L 265.7 201.2 L 266.4 211.6 L 267.2 208.8 L 268.0 216.5 L 268.8 201.2 L 269.6 204.8 L 270.4 218.3 L 271.2 211.3 L 271.9 201.8 L 272.7 192.9 L 273.5 181.8 L 274.3 185.5 L 275.1 169.5 L 275.9 178.8 L 276.7 174.2 L 277.4 185.5 L 278.2 199.6 L 279.0 203.6 L 279.8 206.7 L 280.6 222.7 L 281.4 209.5 L 282.2 215.9 L 282.9 212.2 L 283.7 230.9 L 284.5 219.9 L 285.3 204.3 L 286.1 193.2 L 286.9 235.2 L 287.7 223.0 L 288.5 216.5 L 289.2 221.1 L 290.0 187.1 L 290.8 206.4 L 291.6 234.6 L 292.4 182.2 L 293.2 192.3 L 294.0 174.2 L 294.7 198.1 L 295.5 207.9 L 296.3 180.0 L 297.1 182.2 L 297.9 196.9 L 298.7 205.5 L 299.5 207.3 L 300.2 182.2 L 301.0 189.2 L 301.8 206.1 L 302.6 211.0 L 303.4 204.3 L 304.2 172.9 L 305.0 179.7 L 305.7 203.0 L 306.5 197.5 L 307.3 192.0 L 308.1 200.2 L 308.9 218.0 L 309.7 239.5 L 310.5 237.0 L 311.2 215.9 L 312.0 216.5 L 312.8 228.5 L 313.6 219.6 L 314.4 189.8 L 315.2 198.7 L 316.0 211.0 L 316.7 192.3 L 317.5 200.9 L 318.3 190.1 L 319.1 191.0 L 319.9 188.0 L 320.7 179.4 L 321.5 176.6 L 322.2 175.7 L 323.0 182.7 L 323.8 165.6 L 324.6 172.0 L 325.4 172.0 L 326.2 185.2 L 327.0 186.1 L 327.8 188.6 L 328.5 184.3 L 329.3 142.9 L 330.1 173.9 L 330.9 181.5 L 331.7 166.8 L 332.5 172.6 L 333.3 185.5 L 334.0 176.3 L 334.8 160.4 L 335.6 148.7 L 336.4 171.1 L 337.2 174.8 L 338.0 173.2 L 338.8 151.5 L 339.5 170.5 L 340.3 156.0 L 341.1 164.3 L 341.9 148.1 L 342.7 127.8 L 343.5 148.1 L 344.3 122.0 L 345.0 157.0 L 345.8 142.9 L 346.6 146.9 L 347.4 145.6 L 348.2 165.6 L 349.0 162.8 L 349.8 166.5 L 350.5 155.5 L 351.3 169.5 L 352.1 172.0 L 352.9 155.2 L 353.7 140.1 L 354.5 143.5 L 355.3 142.0 L 356.0 140.4 L 356.8 142.0 L 357.6 125.1 L 358.4 126.9 L 359.2 123.8 L 360.0 129.7 L 360.8 137.3 L 361.6 155.5 L 362.3 160.1 L 363.1 178.5 L 363.9 163.1 L 364.7 107.9 L 365.5 124.5 L 366.3 124.5 L 367.1 143.5 L 367.8 187.1 L 368.6 137.0 L 369.4 130.3 L 370.2 111.0 L 371.0 98.1 L 371.8 93.5 L 372.6 113.1 L 373.3 124.1 L 374.1 126.0 L 374.9 116.5 L 375.7 181.5 L 376.5 145.6 L 377.3 97.8 L 378.1 124.1 L 378.8 109.4 L 379.6 94.7 L 380.4 138.6 L 381.2 152.1 L 382.0 120.5 L 382.8 108.5 L 383.6 140.4 L 384.3 143.2 L 385.1 116.2 L 385.9 107.6 L 386.7 134.3 L 387.5 140.1 L 388.3 175.4 L 389.1 98.1 L 389.8 122.3 L 390.6 133.7 L 391.4 131.2 L 392.2 133.1 L 393.0 117.1 L 393.8 115.5 L 394.6 112.2 L 395.3 104.2 L 396.1 101.7 L 396.9 62.2 L 397.7 80.3 L 398.5 136.4 L 399.3 157.0 L 400.1 86.7 L 400.9 88.2 L 401.6 99.9 L 402.4 76.9 L 403.2 80.6 L 404.8 140.7 L 405.6 97.5 L 406.4 159.4 L 407.1 156.4 L 407.9 107.9 L 408.7 130.3 L 409.5 149.3 L 410.3 130.6 L 411.1 110.6 L 411.9 91.0 L 412.6 80.3 L 413.4 66.2 L 414.2 61.0 L 415.0 65.9 L 415.8 93.5 L 416.6 90.1 L 417.4 126.6 L 418.1 125.7 L 418.9 79.1 L 419.7 81.8 L 420.5 99.0 L 421.3 93.8 L 422.1 78.4 L 422.9 91.3 L 423.6 49.9 L 424.4 47.5 L 425.2 47.2 L 426.0 41.9 L 426.8 45.0 L 427.6 61.2 L 428.4 80.3 L 429.1 51.7 L 429.9 75.7 L 430.7 98.1 L 431.5 107.9 L 432.3 114.0 L 433.1 103.9 L 433.9 104.8 L 434.7 119.2 L 435.4 85.5 L 436.2 90.4 L 437.0 88.0 L 437.8 97.1 L 438.6 77.2 L 439.4 88.2 L 440.2 99.3 L 440.9 104.2 L 441.7 102.0 L 442.5 89.8 L 443.3 100.8 L 444.1 85.5 L 444.9 122.9 L 445.7 77.8 L 446.4 90.7 L 447.2 105.7 L 448.0 97.1 L 448.8 108.5 L 449.6 113.4 L 450.4 86.4 L 451.2 119.2 L 451.9 91.6 L 452.7 76.3 L 453.5 112.2 L 454.3 80.3 L 455.1 59.1 L 455.9 107.0 L 456.7 58.8 L 457.4 93.2 L 458.2 149.6 L 459.0 56.3 L 459.8 114.7 L 460.6 70.8 L 461.4 88.9 L 462.2 90.4 L 462.9 80.9 L 463.7 88.5 L 464.5 75.4 L 465.3 63.1 L 466.1 96.5 L 466.9 98.1 L 467.7 98.4 L 468.4 68.0 L 469.2 84.3 L 470.0 97.5 L 470.8 107.3 L 471.6 87.7 L 472.4 125.1 L 473.2 110.3 L 474.0 157.9 L 474.7 87.0 L 475.5 106.7 L 476.3 122.3 L 477.1 130.3 L 477.9 134.0 L 478.7 122.0 L 479.5 107.9 L 480.2 81.8 L 481.0 72.3 L 481.8 88.9 L 482.6 109.8 L 483.4 109.4 L 484.2 106.1 L 485.0 143.5 L 485.7 114.7 L 486.5 162.5 L 487.3 122.3 L 488.1 140.7 L 488.9 120.2 L 489.7 91.3 L 490.5 99.6 L 491.2 110.0 L 492.0 118.9 L 492.8 130.3 L 493.6 107.6 L 494.4 107.6 L 495.2 104.8 L 496.0 99.3 L 496.7 125.4 L 497.5 117.7 L 498.3 138.6 L 499.1 118.9 L 499.9 126.6 L 500.7 152.1 L 501.5 130.9 L 502.2 164.0 L 502.2 181.2 L 501.5 197.2 L 500.7 185.2 L 499.9 208.5 L 499.1 196.9 L 498.3 189.5 L 497.5 190.4 L 496.7 195.3 L 496.0 205.5 L 495.2 204.5 L 494.4 201.5 L 493.6 196.9 L 492.8 167.4 L 492.0 186.4 L 491.2 186.1 L 490.5 174.2 L 489.7 188.6 L 488.9 205.1 L 488.1 193.2 L 487.3 177.3 L 486.5 172.3 L 485.7 178.8 L 485.0 203.3 L 484.2 190.1 L 483.4 198.4 L 482.6 200.2 L 481.8 174.8 L 481.0 158.8 L 480.2 175.4 L 479.5 175.7 L 478.7 193.8 L 477.9 191.0 L 477.1 185.5 L 476.3 176.6 L 475.5 171.1 L 474.7 160.7 L 474.0 160.4 L 473.2 196.2 L 472.4 183.7 L 471.6 165.6 L 470.8 173.6 L 470.0 184.9 L 469.2 175.7 L 468.4 163.8 L 467.7 190.1 L 466.9 182.7 L 466.1 170.8 L 465.3 180.0 L 464.5 177.5 L 463.7 181.5 L 462.9 170.8 L 462.2 166.8 L 461.4 172.9 L 460.6 166.8 L 459.8 167.1 L 459.0 163.8 L 458.2 152.7 L 457.4 170.2 L 456.7 183.0 L 455.9 172.0 L 455.1 155.5 L 454.3 157.9 L 453.5 164.6 L 452.7 186.1 L 451.9 189.5 L 451.2 166.2 L 450.4 183.0 L 449.6 185.8 L 448.8 176.6 L 448.0 186.1 L 447.2 176.9 L 446.4 180.9 L 445.7 182.5 L 444.9 177.3 L 444.1 178.5 L 443.3 175.1 L 442.5 169.5 L 441.7 183.4 L 440.9 182.5 L 440.2 178.5 L 439.4 172.3 L 438.6 181.2 L 437.8 173.6 L 437.0 174.8 L 436.2 178.8 L 435.4 169.9 L 434.7 171.4 L 433.9 192.3 L 433.1 185.5 L 432.3 180.9 L 431.5 174.2 L 430.7 174.5 L 429.9 168.3 L 429.1 171.7 L 428.4 157.0 L 427.6 145.6 L 426.8 160.7 L 426.0 162.2 L 425.2 161.0 L 424.4 175.7 L 423.6 166.2 L 422.9 164.6 L 422.1 172.9 L 421.3 167.1 L 420.5 175.1 L 419.7 171.7 L 418.9 176.9 L 418.1 183.0 L 417.4 188.6 L 416.6 180.0 L 415.8 188.3 L 415.0 185.5 L 414.2 176.6 L 413.4 180.6 L 412.6 177.5 L 411.9 211.6 L 411.1 183.4 L 410.3 191.6 L 409.5 190.4 L 408.7 203.0 L 407.9 198.4 L 407.1 193.2 L 406.4 194.7 L 405.6 214.1 L 404.8 186.7 L 403.2 184.0 L 402.4 192.6 L 401.6 191.0 L 400.9 182.2 L 400.1 177.5 L 399.3 200.9 L 398.5 190.8 L 397.7 185.5 L 396.9 201.5 L 396.1 203.9 L 395.3 205.1 L 394.6 199.9 L 393.8 203.3 L 393.0 197.2 L 392.2 196.5 L 391.4 198.4 L 390.6 208.5 L 389.8 203.0 L 389.1 185.5 L 388.3 185.5 L 387.5 203.6 L 386.7 203.9 L 385.9 219.3 L 385.1 207.3 L 384.3 199.9 L 383.6 197.8 L 382.8 185.2 L 382.0 189.5 L 381.2 222.0 L 380.4 206.4 L 379.6 199.0 L 378.8 200.9 L 378.1 205.1 L 377.3 235.2 L 376.5 235.5 L 375.7 217.4 L 374.9 209.7 L 374.1 203.9 L 373.3 198.4 L 372.6 201.5 L 371.8 211.0 L 371.0 222.0 L 370.2 215.9 L 369.4 227.6 L 368.6 219.9 L 367.8 200.9 L 367.1 188.6 L 366.3 195.0 L 365.5 197.2 L 364.7 199.6 L 363.9 196.5 L 363.1 195.7 L 362.3 192.6 L 361.6 204.3 L 360.8 204.5 L 360.0 205.8 L 359.2 199.9 L 358.4 219.9 L 357.6 204.8 L 356.8 210.7 L 356.0 207.6 L 355.3 228.8 L 354.5 209.7 L 353.7 233.7 L 352.9 249.7 L 352.1 232.1 L 351.3 228.5 L 350.5 214.7 L 349.8 211.6 L 349.0 220.5 L 348.2 212.5 L 347.4 203.3 L 346.6 253.9 L 345.8 238.0 L 345.0 235.2 L 344.3 221.7 L 343.5 230.3 L 342.7 229.7 L 341.9 215.9 L 341.1 213.4 L 340.3 206.1 L 339.5 199.0 L 338.8 236.2 L 338.0 225.4 L 337.2 230.9 L 336.4 233.4 L 335.6 219.0 L 334.8 249.4 L 334.0 241.1 L 333.3 238.0 L 332.5 211.9 L 331.7 235.8 L 330.9 222.7 L 330.1 225.4 L 329.3 211.3 L 328.5 214.7 L 327.8 202.1 L 327.0 207.6 L 326.2 207.0 L 325.4 217.4 L 324.6 224.8 L 323.8 221.1 L 323.0 214.4 L 322.2 208.2 L 321.5 216.2 L 320.7 225.1 L 319.9 222.7 L 319.1 254.9 L 318.3 251.5 L 317.5 257.3 L 316.7 245.0 L 316.0 244.1 L 315.2 238.3 L 314.4 246.6 L 313.6 255.5 L 312.8 237.7 L 312.0 238.6 L 311.2 249.4 L 310.5 252.4 L 309.7 250.2 L 308.9 252.7 L 308.1 242.0 L 307.3 238.0 L 306.5 236.7 L 305.7 216.8 L 305.0 246.9 L 304.2 242.9 L 303.4 212.2 L 302.6 249.4 L 301.8 234.3 L 301.0 217.4 L 300.2 234.9 L 299.5 233.7 L 298.7 233.4 L 297.9 222.0 L 297.1 207.3 L 296.3 218.3 L 295.5 218.0 L 294.7 231.5 L 294.0 229.1 L 293.2 201.8 L 292.4 233.7 L 291.6 264.7 L 290.8 258.5 L 290.0 248.1 L 289.2 269.9 L 288.5 274.8 L 287.7 253.3 L 286.9 264.7 L 286.1 274.2 L 285.3 258.5 L 284.5 237.4 L 283.7 254.9 L 282.9 270.8 L 282.2 264.1 L 281.4 238.6 L 280.6 243.8 L 279.8 238.0 L 279.0 217.1 L 278.2 207.0 L 277.4 202.7 L 276.7 188.0 L 275.9 195.3 L 275.1 195.7 L 274.3 228.5 L 273.5 211.9 L 272.7 226.0 L 271.9 233.1 L 271.2 224.5 L 270.4 231.8 L 269.6 221.1 L 268.8 257.0 L 268.0 242.6 L 267.2 250.0 L 266.4 243.8 L 265.7 236.5 L 264.9 256.4 L 264.1 243.8 L 263.3 228.5 L 262.5 233.7 L 261.7 249.4 L 260.9 245.0 L 260.2 230.0 L 259.4 221.1 L 258.6 230.6 L 257.8 223.0 L 257.0 210.7 L 256.2 243.5 L 255.4 240.8 L 254.7 230.0 L 253.9 256.4 L 253.1 254.9 L 252.3 231.5 L 251.5 208.5 L 250.7 215.0 L 249.9 217.4 L 249.2 238.6 L 248.4 219.6 L 247.6 186.7 L 246.8 191.3 L 246.0 220.5 L 245.2 220.8 L 244.4 209.7 L 243.6 200.9 L 242.9 215.3 L 242.1 204.8 L 241.3 207.6 L 240.5 195.3 L 239.7 194.7 L 238.9 204.3 L 238.1 202.7 L 237.4 204.3 L 236.6 241.1 L 235.8 238.0 L 235.0 249.4 L 234.2 249.4 L 233.4 237.0 L 232.6 231.8 L 231.9 199.3 L 231.1 218.3 L 230.3 214.7 L 229.5 204.5 L 228.7 215.9 L 227.9 211.6 L 227.1 193.5 L 226.4 200.6 L 225.6 206.1 L 224.8 218.3 L 224.0 209.5 L 223.2 192.6 L 222.4 191.0 L 221.6 186.1 L 220.9 206.7 L 220.1 200.9 L 219.3 192.0 L 218.5 223.9 L 217.7 209.5 L 216.9 187.4 L 216.1 216.5 L 215.4 206.7 L 214.6 227.2 L 213.8 219.9 L 213.0 209.7 L 212.2 201.8 L 211.4 183.7 L 210.6 179.7 Z" />
+<path class="t-band" d="M 507.8 145.6 L 508.5 129.0 L 509.3 158.5 L 510.1 116.5 L 510.9 149.0 L 511.7 165.6 L 512.5 144.7 L 513.3 163.4 L 514.0 159.4 L 514.8 166.5 L 515.6 138.6 L 516.4 125.7 L 517.2 148.4 L 518.0 143.8 L 518.8 140.1 L 519.5 133.4 L 520.3 144.7 L 521.1 122.0 L 521.9 155.5 L 522.7 145.6 L 523.5 156.0 L 524.3 160.1 L 525.0 166.2 L 525.8 161.3 L 526.6 177.5 L 527.4 176.9 L 528.2 196.0 L 529.0 190.1 L 529.8 198.7 L 529.8 232.8 L 529.0 232.1 L 528.2 212.2 L 527.4 201.2 L 526.6 206.1 L 525.8 216.2 L 525.0 205.1 L 524.3 215.9 L 523.5 196.0 L 522.7 186.4 L 521.9 196.2 L 521.1 199.0 L 520.3 192.3 L 519.5 185.8 L 518.8 196.2 L 518.0 187.4 L 517.2 183.0 L 516.4 193.2 L 515.6 196.0 L 514.8 189.2 L 514.0 211.9 L 513.3 209.2 L 512.5 236.7 L 511.7 225.1 L 510.9 201.8 L 510.1 215.3 L 509.3 210.7 L 508.5 226.0 L 507.8 213.4 Z" />
+<path class="t-band" d="M 641.4 202.1 L 642.2 173.6 L 642.9 172.0 L 643.7 151.8 L 644.5 158.8 L 645.3 149.9 L 646.1 136.8 L 646.9 175.7 L 647.7 113.4 L 648.4 100.5 L 649.2 126.9 L 650.0 140.1 L 650.8 153.3 L 651.6 142.5 L 652.4 154.8 L 653.2 132.7 L 653.9 146.6 L 654.7 109.1 L 655.5 94.7 L 656.3 116.2 L 657.1 135.5 L 657.9 118.0 L 657.9 228.8 L 657.1 212.2 L 656.3 209.5 L 655.5 233.1 L 654.7 236.7 L 653.9 222.7 L 653.2 223.9 L 652.4 219.6 L 651.6 228.8 L 650.8 211.0 L 650.0 213.4 L 649.2 214.1 L 648.4 223.5 L 647.7 227.6 L 646.9 199.0 L 646.1 207.9 L 645.3 223.5 L 644.5 220.5 L 643.7 223.0 L 642.9 218.0 L 642.2 234.6 L 641.4 230.6 Z" />
+<path class="t-roll" d="M 56.6 207.5 L 57.4 206.2 L 58.1 204.8 L 58.9 202.2 L 59.7 202.3 L 60.5 203.6 L 61.3 204.1 L 62.1 204.2 L 62.9 203.9 L 63.7 203.6 L 64.4 203.3 L 65.2 202.9 L 66.0 202.8 L 66.8 202.5 L 67.6 202.2 L 68.4 202.1 L 69.2 201.8 L 69.9 201.3 L 70.7 200.9 L 71.5 199.9 L 72.3 199.1 L 73.1 197.5 L 73.9 195.7 L 74.7 194.2 L 75.4 192.8 L 76.2 191.3 L 77.0 190.2 L 77.8 189.5 L 78.6 189.4 L 79.4 189.8 L 80.2 189.7 L 80.9 188.0 L 81.7 186.6 L 82.5 185.1 L 83.3 184.2 L 84.1 181.7 L 84.9 178.6 L 85.7 176.5 L 86.4 173.4 L 87.2 171.3 L 88.0 169.3 L 88.8 167.5 L 89.6 166.1 L 90.4 164.7 L 91.2 164.2 L 92.7 163.2 L 93.5 162.5 L 94.3 162.1 L 95.1 161.6 L 95.9 161.2 L 96.7 160.4 L 97.4 159.8 L 98.2 158.9 L 99.0 158.2 L 99.8 158.4 L 100.6 158.7 L 101.4 158.7 L 102.2 158.2 L 103.0 157.2 L 103.7 155.3 L 104.5 155.4 L 105.3 156.5 L 106.1 157.4 L 106.9 157.8 L 107.7 158.4 L 108.5 159.4 L 109.2 159.9 L 110.0 159.3 L 110.8 159.8 L 111.6 159.8 L 112.4 160.2 L 113.2 161.3 L 114.0 161.9 L 114.7 162.0 L 115.5 161.2 L 116.3 160.6 L 117.1 159.5 L 117.9 158.9 L 118.7 157.9 L 119.5 156.3 L 120.2 155.8 L 121.0 155.7 L 121.8 154.9 L 122.6 155.1 L 123.4 155.2 L 124.2 154.3 L 125.0 154.0 L 125.7 153.6 L 126.5 153.1 L 127.3 152.7 L 128.1 153.0 L 128.9 152.8 L 129.7 152.2 L 130.5 151.3 L 131.2 151.4" />
+<path class="t-roll" d="M 133.6 152.8 L 134.4 154.7 L 135.2 155.5" />
+<path class="t-roll" d="M 143.8 153.2 L 144.6 152.7 L 145.4 151.6 L 146.2 151.5 L 147.0 150.2 L 147.8 148.4 L 148.5 147.0 L 149.3 145.8 L 150.1 145.3 L 150.9 144.7 L 151.7 144.2 L 152.5 144.0 L 153.3 144.0 L 154.0 144.1 L 154.8 144.5 L 155.6 144.9 L 156.4 143.5 L 157.2 142.7 L 158.0 143.0 L 158.8 142.7 L 159.5 142.6 L 160.3 142.8 L 161.1 142.7 L 161.9 142.3 L 162.7 142.4 L 163.5 142.8 L 164.3 142.7 L 165.0 142.1 L 165.8 141.5 L 166.6 141.4 L 167.4 140.5 L 168.2 139.9 L 169.0 139.8 L 169.8 140.3 L 170.5 140.8 L 171.3 141.3 L 172.1 142.3 L 172.9 143.9" />
+<path class="t-roll" d="M 191.0 166.4 L 191.8 166.7 L 192.6 167.1 L 193.3 167.5 L 194.1 167.6 L 194.9 167.8 L 195.7 167.7 L 196.5 169.1 L 197.3 169.1 L 198.1 169.1 L 198.8 168.9 L 199.6 169.2 L 200.4 169.5 L 201.2 170.3 L 202.0 171.3 L 202.8 172.0 L 203.6 172.5 L 204.3 173.0 L 205.1 172.9 L 205.9 173.4 L 206.7 174.0 L 207.5 174.3 L 208.3 174.7" />
+<path class="t-roll" d="M 210.6 175.3 L 211.4 175.5 L 212.2 176.0 L 213.0 176.6 L 213.8 177.0 L 214.6 177.3 L 215.4 177.5 L 216.1 178.2 L 216.9 178.9 L 217.7 179.0 L 218.5 179.5 L 219.3 180.0 L 220.1 180.4 L 220.9 180.6 L 221.6 181.8 L 222.4 183.1 L 223.2 184.9 L 224.0 186.2 L 224.8 187.4 L 225.6 187.5 L 226.4 187.3 L 227.1 187.2 L 227.9 187.7 L 228.7 188.0 L 229.5 188.8 L 230.3 189.0 L 231.1 189.4 L 231.9 190.0 L 232.6 190.9 L 233.4 192.1 L 234.2 193.1 L 235.0 193.2 L 235.8 193.4 L 236.6 193.5 L 237.4 194.0 L 238.1 194.5 L 238.9 195.0 L 239.7 195.3 L 240.5 195.6 L 241.3 196.5 L 242.1 198.1 L 242.9 199.3 L 243.6 200.4 L 244.4 201.5 L 245.2 201.2 L 246.0 201.0 L 246.8 201.0 L 247.6 201.0 L 248.4 201.1 L 249.2 201.6 L 249.9 202.9 L 250.7 203.6 L 251.5 204.3 L 252.3 205.3 L 253.1 206.6 L 253.9 207.5 L 254.7 208.6 L 255.4 210.0 L 256.2 211.2 L 257.0 212.0 L 257.8 212.4 L 258.6 213.3 L 259.4 214.6 L 260.2 216.1 L 260.9 216.8 L 261.7 216.3 L 262.5 216.6 L 263.3 216.3 L 264.1 216.3 L 264.9 215.8 L 265.7 214.8 L 266.4 214.1 L 267.2 213.7 L 268.0 213.7 L 268.8 214.4 L 269.6 215.5 L 270.4 216.4 L 271.2 217.3 L 271.9 218.0 L 272.7 218.2 L 273.5 218.3 L 274.3 218.7 L 275.1 219.9 L 275.9 220.7 L 276.7 221.9 L 277.4 222.2 L 278.2 222.6 L 279.0 223.2 L 279.8 223.8 L 280.6 223.1 L 281.4 222.4 L 282.2 222.0 L 282.9 222.0 L 283.7 221.8 L 284.5 221.3 L 285.3 220.8 L 286.1 221.4 L 286.9 221.8 L 287.7 222.9 L 288.5 223.9 L 289.2 224.6 L 290.0 225.4 L 290.8 226.2 L 291.6 226.2 L 292.4 225.9 L 293.2 225.4 L 294.0 224.9 L 294.7 224.3 L 295.5 223.4 L 296.3 222.9 L 297.1 223.3 L 297.9 223.8 L 298.7 223.6 L 299.5 223.1 L 300.2 222.8 L 301.0 222.1 L 301.8 221.9 L 302.6 221.8 L 303.4 221.1 L 304.2 220.2 L 305.0 220.7 L 305.7 221.8 L 306.5 222.4 L 307.3 222.6 L 308.1 222.5 L 308.9 222.4 L 309.7 222.4 L 310.5 221.9 L 311.2 221.5 L 312.0 220.9 L 312.8 220.4 L 313.6 220.2 L 314.4 219.5 L 315.2 218.4 L 316.0 218.0 L 316.7 217.6 L 317.5 216.7 L 318.3 216.4 L 319.1 215.8 L 319.9 215.3 L 320.7 214.5 L 321.5 213.7 L 322.2 213.0 L 323.0 212.0 L 323.8 210.7 L 324.6 209.8 L 325.4 208.9 L 326.2 207.8 L 327.0 206.8 L 327.8 205.6 L 328.5 204.5 L 329.3 203.4 L 330.1 201.7 L 330.9 200.6 L 331.7 199.4 L 332.5 198.7 L 333.3 198.6 L 334.0 198.6 L 334.8 198.6 L 335.6 197.9 L 336.4 197.7 L 337.2 197.7 L 338.0 197.5 L 338.8 197.5 L 339.5 197.9 L 340.3 198.4 L 341.1 198.7 L 341.9 198.8 L 342.7 198.3 L 343.5 197.7 L 344.3 197.0 L 345.0 196.7 L 345.8 195.5 L 346.6 194.2 L 347.4 192.8 L 348.2 192.6 L 349.0 191.8 L 349.8 190.9 L 350.5 190.3 L 351.3 190.1 L 352.1 190.1 L 352.9 189.4 L 353.7 188.8 L 354.5 188.4 L 355.3 188.1 L 356.0 188.1 L 356.8 187.9 L 357.6 187.3 L 358.4 186.6 L 359.2 185.5 L 360.0 184.8 L 360.8 183.7 L 361.6 182.7 L 362.3 181.9 L 363.1 181.1 L 363.9 180.7 L 364.7 180.2 L 365.5 179.2 L 366.3 178.5 L 367.1 177.7 L 367.8 176.8 L 368.6 176.6 L 369.4 176.5 L 370.2 176.1 L 371.0 175.4 L 371.8 175.5 L 372.6 175.4 L 373.3 175.2 L 374.1 174.9 L 374.9 174.7 L 375.7 174.4 L 376.5 174.2 L 377.3 173.9 L 378.1 173.9 L 378.8 174.1 L 379.6 174.2 L 380.4 173.6 L 381.2 173.1 L 382.0 172.5 L 382.8 172.2 L 383.6 172.2 L 384.3 171.9 L 385.1 171.1 L 385.9 170.5 L 386.7 170.4 L 387.5 170.6 L 388.3 169.1 L 389.1 167.4 L 389.8 166.5 L 390.6 165.5 L 391.4 164.9 L 392.2 165.1 L 393.0 164.6 L 393.8 163.6 L 394.6 164.0 L 395.3 164.6 L 396.1 164.4 L 396.9 164.2 L 397.7 164.3 L 398.5 164.4 L 399.3 163.7 L 400.1 162.9 L 400.9 161.6 L 401.6 160.7 L 402.4 159.6 L 403.2 158.1 L 404.8 155.8 L 405.6 155.2 L 406.4 154.8 L 407.1 154.1 L 407.9 153.5 L 408.7 153.5 L 409.5 153.3 L 410.3 153.0 L 411.1 151.8 L 411.9 150.0 L 412.6 149.1 L 413.4 148.1 L 414.2 147.1 L 415.0 146.7 L 415.8 145.5 L 416.6 144.9 L 417.4 143.8 L 418.1 142.9 L 418.9 142.0 L 419.7 141.3 L 420.5 141.0 L 421.3 140.2 L 422.1 139.5 L 422.9 139.0 L 423.6 138.5 L 424.4 138.1 L 425.2 138.3 L 426.0 138.7 L 426.8 138.7 L 427.6 139.5 L 428.4 139.9 L 429.1 140.4 L 429.9 140.4 L 430.7 140.3 L 431.5 140.4 L 432.3 140.4 L 433.1 140.4 L 433.9 140.8 L 434.7 141.2 L 435.4 141.9 L 436.2 142.8 L 437.0 143.8 L 437.8 145.3 L 438.6 146.1 L 439.4 146.7 L 440.2 148.3 L 440.9 148.7 L 441.7 149.3 L 442.5 149.2 L 443.3 148.2 L 444.1 148.0 L 444.9 147.3 L 445.7 147.1 L 446.4 147.0 L 447.2 146.2 L 448.0 146.2 L 448.8 146.1 L 449.6 145.9 L 450.4 145.7 L 451.2 145.8 L 451.9 145.4 L 452.7 144.7 L 453.5 143.8 L 454.3 143.5 L 455.1 143.7 L 455.9 143.8 L 456.7 143.3 L 457.4 142.8 L 458.2 143.1 L 459.0 143.0 L 459.8 142.6 L 460.6 142.9 L 461.4 143.2 L 462.2 143.2 L 462.9 142.8 L 463.7 142.8 L 464.5 143.1 L 465.3 143.7 L 466.1 144.4 L 466.9 145.4 L 467.7 146.7 L 468.4 146.5 L 469.2 146.3 L 470.0 146.5 L 470.8 146.8 L 471.6 147.9 L 472.4 148.3 L 473.2 149.4 L 474.0 150.1 L 474.7 150.9 L 475.5 151.6 L 476.3 152.4 L 477.1 153.4 L 477.9 154.0 L 478.7 154.4 L 479.5 154.4 L 480.2 154.7 L 481.0 155.5 L 481.8 156.3 L 482.6 156.7 L 483.4 157.3 L 484.2 158.0 L 485.0 158.3 L 485.7 158.2 L 486.5 158.3 L 487.3 159.4 L 488.1 160.3 L 488.9 160.6 L 489.7 161.0 L 490.5 161.4 L 491.2 161.3 L 492.0 161.4 L 492.8 162.0 L 493.6 163.2 L 494.4 163.8 L 495.2 163.9 L 496.0 164.7 L 496.7 166.0 L 497.5 166.5 L 498.3 167.2 L 499.1 167.7 L 499.9 169.1 L 500.7 170.6 L 501.5 171.6 L 502.2 173.3" />
+<path class="t-roll" d="M 507.8 177.2 L 508.5 177.5 L 509.3 177.8 L 510.1 178.5 L 510.9 178.9 L 511.7 179.4 L 512.5 180.0 L 513.3 180.9 L 514.0 181.9 L 514.8 182.5 L 515.6 183.0 L 516.4 183.9 L 517.2 184.7 L 518.0 185.8 L 518.8 185.8 L 519.5 185.8 L 520.3 185.8 L 521.1 185.7 L 521.9 185.8 L 522.7 186.1 L 523.5 186.3 L 524.3 185.9 L 525.0 185.1 L 525.8 184.7 L 526.6 184.5 L 527.4 184.8 L 528.2 185.2 L 529.0 186.0 L 529.8 187.2" />
+<path class="t-roll" d="M 641.4 191.6 L 642.2 191.6 L 642.9 190.9 L 643.7 189.9 L 644.5 189.0 L 645.3 188.6 L 646.1 188.6 L 646.9 188.6 L 647.7 188.6 L 648.4 188.6 L 649.2 188.6 L 650.0 188.6 L 650.8 188.6 L 651.6 188.6 L 652.4 188.6 L 653.2 188.6 L 653.9 187.3 L 654.7 186.3 L 655.5 185.5 L 656.3 184.8 L 657.1 183.9 L 657.9 183.3" />
+<text class="c-annot" x="784" y="32" text-anchor="end">temperature sensor failed · 21 Apr 2010</text>
+</svg>
+</div>
+<figcaption><strong>Daily temperature, March 2008 to April 2010.</strong> The shaded band is the daily minimum to maximum; the teal line is the 30-day centred mean of daily means. Days with fewer than eight valid readings are omitted. The series ends when the temperature sensor failed on 21 April 2010 (the two isolated readings in May 2010 are excluded from the monthly summary).</figcaption>
+</figure>
+
+<h3 id="daily-cycle">The daily cycle</h3>
+<p>Separating the record by season shows the shape of a typical day. In summer, average temperatures climb from 13.2 °C at 04:00 to 24.7 °C at 14:00 &mdash; a 11.5 °C swing. In winter the range is much smaller, from 2.5 °C at 06:00 to 7.0 °C at 12:00. Spring warms fastest through the morning, while autumn peaks around midday before cooling into a longer evening.</p>
+
+<figure class="chart">
+<div class="chart-head">
+<p class="chart-title">Mean temperature by hour of day</p>
+<ul class="chart-legend">
+<li><span class="swatch sw-winter" aria-hidden="true"></span>Winter (Dec&ndash;Feb)</li>
+<li><span class="swatch sw-spring" aria-hidden="true"></span>Spring (Mar&ndash;May)</li>
+<li><span class="swatch sw-summer" aria-hidden="true"></span>Summer (Jun&ndash;Aug)</li>
+<li><span class="swatch sw-autumn" aria-hidden="true"></span>Autumn (Sep&ndash;Nov)</li>
 </ul>
-    </div><!--well-->
-  </div><!--span-->
-  <div class="span10">
-      <h1>SGS Weather Station</h1>
+</div>
+<div class="chart-scroll wide">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" role="img" aria-labelledby="diurnalchart-title diurnalchart-desc">
+<title id="diurnalchart-title">Mean temperature by hour of day in each season</title>
+<desc id="diurnalchart-desc">Four smoothed curves show average temperature for each hour from 00:00 to 23:00, split into winter, spring, summer and autumn.</desc>
 
-<hr />
+<line class="c-grid" x1="44" y1="248.0" x2="786" y2="248.0" />
+<text x="37" y="252.0" text-anchor="end">0</text>
+<line class="c-grid" x1="44" y1="205.0" x2="786" y2="205.0" />
+<text x="37" y="209.0" text-anchor="end">5</text>
+<line class="c-grid" x1="44" y1="162.1" x2="786" y2="162.1" />
+<text x="37" y="166.1" text-anchor="end">10</text>
+<line class="c-grid" x1="44" y1="119.1" x2="786" y2="119.1" />
+<text x="37" y="123.1" text-anchor="end">15</text>
+<line class="c-grid" x1="44" y1="76.1" x2="786" y2="76.1" />
+<text x="37" y="80.1" text-anchor="end">20</text>
+<line class="c-grid" x1="44" y1="33.2" x2="786" y2="33.2" />
+<text x="37" y="37.2" text-anchor="end">25</text>
+<line class="c-grid" x1="44.0" y1="16" x2="44.0" y2="248" />
+<text x="44.0" y="269" text-anchor="start">00:00</text>
+<line class="c-grid-soft" x1="140.8" y1="16" x2="140.8" y2="248" />
+<text x="140.8" y="269" text-anchor="middle">03:00</text>
+<line class="c-grid" x1="237.6" y1="16" x2="237.6" y2="248" />
+<text x="237.6" y="269" text-anchor="middle">06:00</text>
+<line class="c-grid-soft" x1="334.3" y1="16" x2="334.3" y2="248" />
+<text x="334.3" y="269" text-anchor="middle">09:00</text>
+<line class="c-grid" x1="431.1" y1="16" x2="431.1" y2="248" />
+<text x="431.1" y="269" text-anchor="middle">12:00</text>
+<line class="c-grid-soft" x1="527.9" y1="16" x2="527.9" y2="248" />
+<text x="527.9" y="269" text-anchor="middle">15:00</text>
+<line class="c-grid" x1="624.7" y1="16" x2="624.7" y2="248" />
+<text x="624.7" y="269" text-anchor="middle">18:00</text>
+<line class="c-grid-soft" x1="721.5" y1="16" x2="721.5" y2="248" />
+<text x="721.5" y="269" text-anchor="middle">21:00</text>
+<line class="c-grid-soft" x1="786.0" y1="16" x2="786.0" y2="248" />
+<text x="786.0" y="269" text-anchor="end">23:00</text>
+<path class="ln-winter" d="M 44.0 220.1 C 49.4 220.4, 65.5 221.4, 76.3 222.1 C 87.0 222.7, 97.8 223.4, 108.5 223.8 C 119.3 224.2, 130.0 224.2, 140.8 224.5 C 151.5 224.8, 162.3 225.4, 173.0 225.6 C 183.8 225.8, 194.6 225.6, 205.3 225.7 C 216.1 225.8, 226.8 226.4, 237.6 226.2 C 248.3 226.0, 259.1 225.7, 269.8 224.7 C 280.6 223.7, 291.3 222.6, 302.1 220.2 C 312.8 217.7, 323.6 213.7, 334.3 210.1 C 345.1 206.6, 355.9 202.1, 366.6 198.8 C 377.4 195.5, 388.1 192.4, 398.9 190.5 C 409.6 188.7, 420.4 187.4, 431.1 187.8 C 441.9 188.2, 452.6 191.5, 463.4 193.1 C 474.1 194.7, 484.9 195.8, 495.7 197.3 C 506.4 198.7, 517.2 200.2, 527.9 201.8 C 538.7 203.4, 549.4 205.4, 560.2 206.8 C 570.9 208.3, 581.7 209.2, 592.4 210.3 C 603.2 211.3, 613.9 212.6, 624.7 213.3 C 635.4 214.0, 646.2 214.1, 657.0 214.6 C 667.7 215.1, 678.5 215.8, 689.2 216.3 C 700.0 216.9, 710.7 217.7, 721.5 218.0 C 732.2 218.3, 743.0 217.7, 753.7 218.1 C 764.5 218.4, 780.6 219.6, 786.0 219.9" />
+<path class="ln-spring" d="M 44.0 178.5 C 49.4 179.0, 65.5 180.7, 76.3 181.6 C 87.0 182.5, 97.8 183.3, 108.5 184.0 C 119.3 184.8, 130.0 185.4, 140.8 186.1 C 151.5 186.8, 162.3 187.9, 173.0 188.4 C 183.8 188.8, 194.6 189.8, 205.3 188.9 C 216.1 188.1, 226.8 186.5, 237.6 183.2 C 248.3 179.8, 259.1 173.8, 269.8 168.6 C 280.6 163.4, 291.3 157.1, 302.1 151.8 C 312.8 146.5, 323.6 141.8, 334.3 136.8 C 345.1 131.8, 355.9 126.4, 366.6 122.0 C 377.4 117.5, 388.1 113.1, 398.9 110.2 C 409.6 107.2, 420.4 106.2, 431.1 104.4 C 441.9 102.7, 452.6 100.3, 463.4 99.6 C 474.1 98.8, 484.9 99.8, 495.7 100.1 C 506.4 100.5, 517.2 100.6, 527.9 101.9 C 538.7 103.1, 549.4 105.0, 560.2 107.5 C 570.9 110.0, 581.7 113.4, 592.4 116.9 C 603.2 120.4, 613.9 124.1, 624.7 128.5 C 635.4 132.9, 646.2 138.8, 657.0 143.3 C 667.7 147.8, 678.5 152.3, 689.2 155.7 C 700.0 159.1, 710.7 161.3, 721.5 163.6 C 732.2 165.9, 743.0 167.7, 753.7 169.4 C 764.5 171.1, 780.6 173.2, 786.0 174.0" />
+<path class="ln-summer" d="M 44.0 122.9 C 49.4 123.5, 65.5 125.6, 76.3 126.8 C 87.0 128.0, 97.8 129.1, 108.5 129.9 C 119.3 130.8, 130.0 131.3, 140.8 132.1 C 151.5 132.9, 162.3 134.2, 173.0 134.5 C 183.8 134.8, 194.6 135.7, 205.3 133.9 C 216.1 132.0, 226.8 128.1, 237.6 123.6 C 248.3 119.0, 259.1 112.5, 269.8 106.5 C 280.6 100.6, 291.3 93.9, 302.1 87.9 C 312.8 81.9, 323.6 76.3, 334.3 70.6 C 345.1 64.9, 355.9 58.1, 366.6 53.6 C 377.4 49.1, 388.1 46.0, 398.9 43.5 C 409.6 40.9, 420.4 39.2, 431.1 38.2 C 441.9 37.3, 452.6 38.1, 463.4 37.7 C 474.1 37.4, 484.9 36.3, 495.7 36.1 C 506.4 35.8, 517.2 35.4, 527.9 36.3 C 538.7 37.1, 549.4 38.9, 560.2 41.2 C 570.9 43.6, 581.7 47.0, 592.4 50.4 C 603.2 53.7, 613.9 56.8, 624.7 61.5 C 635.4 66.2, 646.2 73.0, 657.0 78.5 C 667.7 84.0, 678.5 90.0, 689.2 94.5 C 700.0 99.0, 710.7 102.6, 721.5 105.7 C 732.2 108.9, 743.0 111.1, 753.7 113.3 C 764.5 115.4, 780.6 117.8, 786.0 118.7" />
+<path class="ln-autumn" d="M 44.0 164.8 C 49.4 165.0, 65.5 165.8, 76.3 166.3 C 87.0 166.8, 97.8 167.4, 108.5 167.7 C 119.3 167.9, 130.0 167.5, 140.8 167.6 C 151.5 167.8, 162.3 168.3, 173.0 168.6 C 183.8 169.0, 194.6 169.5, 205.3 169.7 C 216.1 169.8, 226.8 170.2, 237.6 169.5 C 248.3 168.7, 259.1 168.2, 269.8 165.0 C 280.6 161.8, 291.3 155.1, 302.1 150.3 C 312.8 145.4, 323.6 140.8, 334.3 135.9 C 345.1 130.9, 355.9 124.9, 366.6 120.6 C 377.4 116.2, 388.1 112.2, 398.9 109.6 C 409.6 107.0, 420.4 105.5, 431.1 104.7 C 441.9 104.0, 452.6 104.3, 463.4 105.0 C 474.1 105.6, 484.9 107.0, 495.7 108.6 C 506.4 110.3, 517.2 112.7, 527.9 115.0 C 538.7 117.3, 549.4 119.9, 560.2 122.4 C 570.9 124.8, 581.7 127.0, 592.4 129.9 C 603.2 132.8, 613.9 136.9, 624.7 140.0 C 635.4 143.1, 646.2 146.4, 657.0 148.6 C 667.7 150.8, 678.5 151.8, 689.2 153.2 C 700.0 154.6, 710.7 155.8, 721.5 156.9 C 732.2 158.0, 743.0 158.7, 753.7 159.7 C 764.5 160.7, 780.6 162.5, 786.0 163.0" />
+</svg>
+</div>
+<figcaption><strong>The average day, split by season.</strong> Points show the mean of all valid readings in each local-time hour across the whole archive; curves are smoothed guides. Winter is flat because the station&rsquo;s maritime climate keeps day-to-night contrast low, while summer afternoons reach 10–12 °C above the pre-dawn minimum.</figcaption>
+</figure>
 
-<p><strong>On 1st March 2011 the SGS Weather Station was taken offline permanently. </strong></p>
+<h2 id="wind">Wind</h2>
+<p>The cup anemometer produced a pulse count per 10-second sample, stored as an RPM-style value and converted to mph with the station&rsquo;s original factor of 0.1071. Across the reliable period from March 2008 to July 2009, 42,503 samples were logged: 47.6% recorded wind and 52.4% recorded none. Mean speed was 3.4 mph including calms, or 7.1 mph when the cups were turning. The strongest sample was 61.4 mph on 26 May 2008 at 12:45.</p>
 
-<p>You can view some <a href="/sgs/weatherdocs.html">
-    more technical information</a>.</p>
+<figure class="chart">
+<div class="chart-head"><p class="chart-title">Wind rose &middot; direction of non-calm samples</p><span class="chart-unit">% of samples</span></div>
+<div class="chart-scroll rose">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" role="img" aria-labelledby="windrose-title windrose-desc">
+<title id="windrose-title">Wind rose for the SGS Weather Station, March 2008 to July 2009</title>
+<desc id="windrose-desc">Radial bars show the percentage of non-calm wind samples in each 16-point compass sector. Rings mark 4, 8 and 12 percent.</desc>
 
+<circle class="rose-ring" cx="250" cy="214" r="58.9" />
+<text class="rose-ring-label" x="291.6" y="172.4" text-anchor="middle" dominant-baseline="middle">4%</text>
+<circle class="rose-ring" cx="250" cy="214" r="93.7" />
+<text class="rose-ring-label" x="316.3" y="147.7" text-anchor="middle" dominant-baseline="middle">8%</text>
+<circle class="rose-ring" cx="250" cy="214" r="128.6" />
+<text class="rose-ring-label" x="340.9" y="123.1" text-anchor="middle" dominant-baseline="middle">12%</text>
+<path class="wr-bar" d="M 246.6 190.2 L 242.6 162.9 A 51.6 51.6 0 0 1 257.4 162.9 L 253.4 190.2 A 24.0 24.0 0 0 0 246.6 190.2 Z"><title>N: 3.2% of non-calm samples, mean 6.1 mph</title></path>
+<path class="wr-bar" d="M 255.9 190.7 L 261.3 169.7 A 45.8 45.8 0 0 1 273.4 174.7 L 262.3 193.4 A 24.0 24.0 0 0 0 255.9 190.7 Z"><title>NNE: 2.5% of non-calm samples, mean 5.5 mph</title></path>
+<path class="wr-bar" d="M 264.4 194.8 L 276.8 178.2 A 44.7 44.7 0 0 1 285.8 187.2 L 269.2 199.6 A 24.0 24.0 0 0 0 264.4 194.8 Z"><title>NE: 2.4% of non-calm samples, mean 6.2 mph</title></path>
+<path class="wr-bar" d="M 270.6 201.7 L 288.9 190.9 A 45.2 45.2 0 0 1 293.8 202.8 L 273.3 208.1 A 24.0 24.0 0 0 0 270.6 201.7 Z"><title>ENE: 2.4% of non-calm samples, mean 7.9 mph</title></path>
+<path class="wr-bar" d="M 273.8 210.6 L 307.0 205.8 A 57.6 57.6 0 0 1 307.0 222.2 L 273.8 217.4 A 24.0 24.0 0 0 0 273.8 210.6 Z"><title>E: 3.9% of non-calm samples, mean 8.2 mph</title></path>
+<path class="wr-bar" d="M 273.3 219.9 L 318.6 231.5 A 70.8 70.8 0 0 1 310.9 250.2 L 270.6 226.3 A 24.0 24.0 0 0 0 273.3 219.9 Z"><title>ESE: 5.4% of non-calm samples, mean 8.6 mph</title></path>
+<path class="wr-bar" d="M 269.2 228.4 L 313.6 261.6 A 79.5 79.5 0 0 1 297.6 277.6 L 264.4 233.2 A 24.0 24.0 0 0 0 269.2 228.4 Z"><title>SE: 6.4% of non-calm samples, mean 8.2 mph</title></path>
+<path class="wr-bar" d="M 262.3 234.6 L 320.6 332.9 A 138.2 138.2 0 0 1 284.1 348.0 L 255.9 237.3 A 24.0 24.0 0 0 0 262.3 234.6 Z"><title>SSE: 13.1% of non-calm samples, mean 7.2 mph</title></path>
+<path class="wr-bar" d="M 253.4 237.8 L 269.3 347.8 A 135.2 135.2 0 0 1 230.7 347.8 L 246.6 237.8 A 24.0 24.0 0 0 0 253.4 237.8 Z"><title>S: 12.8% of non-calm samples, mean 6.9 mph</title></path>
+<path class="wr-bar" d="M 244.1 237.3 L 231.2 287.8 A 76.1 76.1 0 0 1 211.1 279.5 L 237.7 234.6 A 24.0 24.0 0 0 0 244.1 237.3 Z"><title>SSW: 6.0% of non-calm samples, mean 7.3 mph</title></path>
+<path class="wr-bar" d="M 235.6 233.2 L 178.1 310.1 A 120.0 120.0 0 0 1 153.9 285.9 L 230.8 228.4 A 24.0 24.0 0 0 0 235.6 233.2 Z"><title>SW: 11.0% of non-calm samples, mean 6.6 mph</title></path>
+<path class="wr-bar" d="M 229.4 226.3 L 142.1 278.1 A 125.5 125.5 0 0 1 128.4 245.0 L 226.7 219.9 A 24.0 24.0 0 0 0 229.4 226.3 Z"><title>WSW: 11.6% of non-calm samples, mean 6.7 mph</title></path>
+<path class="wr-bar" d="M 226.2 217.4 L 139.9 229.9 A 111.3 111.3 0 0 1 139.9 198.1 L 226.2 210.6 A 24.0 24.0 0 0 0 226.2 217.4 Z"><title>W: 10.0% of non-calm samples, mean 6.9 mph</title></path>
+<path class="wr-bar" d="M 226.7 208.1 L 199.9 201.2 A 51.7 51.7 0 0 1 205.5 187.6 L 229.4 201.7 A 24.0 24.0 0 0 0 226.7 208.1 Z"><title>WNW: 3.2% of non-calm samples, mean 7.0 mph</title></path>
+<path class="wr-bar" d="M 230.8 199.6 L 211.1 184.9 A 48.6 48.6 0 0 1 220.9 175.1 L 235.6 194.8 A 24.0 24.0 0 0 0 230.8 199.6 Z"><title>NW: 2.8% of non-calm samples, mean 6.8 mph</title></path>
+<path class="wr-bar" d="M 237.7 193.4 L 222.6 167.9 A 53.6 53.6 0 0 1 236.8 162.1 L 244.1 190.7 A 24.0 24.0 0 0 0 237.7 193.4 Z"><title>NNW: 3.4% of non-calm samples, mean 7.3 mph</title></path>
+<text class="rose-dir rose-cardinal" x="250.0" y="46.0" text-anchor="middle" dominant-baseline="middle">N</text>
+<text class="rose-dir" x="371.8" y="95.2" text-anchor="start" dominant-baseline="middle">NE</text>
+<text class="rose-dir rose-cardinal" x="421.0" y="214.0" text-anchor="start" dominant-baseline="middle">E</text>
+<text class="rose-dir" x="371.8" y="332.8" text-anchor="start" dominant-baseline="middle">SE</text>
+<text class="rose-dir rose-cardinal" x="250.0" y="382.0" text-anchor="middle" dominant-baseline="middle">S</text>
+<text class="rose-dir" x="128.2" y="332.8" text-anchor="end" dominant-baseline="middle">SW</text>
+<text class="rose-dir rose-cardinal" x="79.0" y="214.0" text-anchor="end" dominant-baseline="middle">W</text>
+<text class="rose-dir" x="128.2" y="95.2" text-anchor="end" dominant-baseline="middle">NW</text>
+</svg>
+</div>
+<figcaption><strong>Wind direction, March 2008 to July 2009.</strong> Bars show each 16-point compass sector&rsquo;s share of the 20,229 non-calm samples (wind speed above zero); the surrounding rings mark 4, 8 and 12%. Zeros are excluded. The anemometer became intermittent after July 2009, with only brief activity in May&ndash;June 2010.</figcaption>
+</figure>
+
+<p>Wind blew most often from the SSE (13.1% of non-calm samples) and S (12.8%), with a second cluster from the SW, WSW and W (32.7% combined). Mean speed within a sector ranged from 5.5 mph (NNE) to 8.6 mph (ESE). Because calm samples are excluded, the rose describes wind direction when the anemometer was actually turning.</p>
+
+<h2 id="pressure">Pressure</h2>
+<p>Pressure is the longest-running record after wind: 63,542 samples from 24 June 2008 to the end of the archive in September 2010, averaging 1015.8 hPa (millibars). The highest reading was 1,041.2 hPa on 26 December 2008, and the lowest was 971.8 hPa on 23 January 2009. Among months with at least 20 days of data, monthly means ranged only from 1010.3 hPa (August 2010) to 1022.8 hPa (September 2009).</p>
+
+<figure class="chart">
+<div class="chart-head"><p class="chart-title">Pressure &middot; monthly range and mean</p><span class="chart-unit">hPa</span></div>
+<div class="chart-scroll wide">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" role="img" aria-labelledby="pressurechart-title pressurechart-desc">
+<title id="pressurechart-title">Monthly pressure range at the SGS Weather Station, June 2008 to September 2010</title>
+<desc id="pressurechart-desc">Vertical bars span each month’s minimum to maximum pressure; dots mark the monthly mean.</desc>
+
+<line class="c-grid" x1="44" y1="252.2" x2="786" y2="252.2" />
+<text x="37" y="256.2" text-anchor="end">970</text>
+<line class="c-grid" x1="44" y1="220.8" x2="786" y2="220.8" />
+<text x="37" y="224.8" text-anchor="end">980</text>
+<line class="c-grid" x1="44" y1="189.2" x2="786" y2="189.2" />
+<text x="37" y="193.2" text-anchor="end">990</text>
+<line class="c-grid" x1="44" y1="157.8" x2="786" y2="157.8" />
+<text x="37" y="161.8" text-anchor="end">1000</text>
+<line class="c-grid" x1="44" y1="126.2" x2="786" y2="126.2" />
+<text x="37" y="130.2" text-anchor="end">1010</text>
+<line class="c-grid" x1="44" y1="94.8" x2="786" y2="94.8" />
+<text x="37" y="98.8" text-anchor="end">1020</text>
+<line class="c-grid" x1="44" y1="63.2" x2="786" y2="63.2" />
+<text x="37" y="67.2" text-anchor="end">1030</text>
+<line class="c-grid" x1="44" y1="31.8" x2="786" y2="31.8" />
+<text x="37" y="35.8" text-anchor="end">1040</text>
+<line class="c-grid-soft" x1="56.0" y1="16" x2="56.0" y2="268" />
+<line class="c-grid-soft" x1="127.8" y1="16" x2="127.8" y2="268" />
+<line class="c-grid-soft" x1="199.6" y1="16" x2="199.6" y2="268" />
+<line class="c-grid-soft" x1="271.4" y1="16" x2="271.4" y2="268" />
+<line class="c-grid-soft" x1="343.2" y1="16" x2="343.2" y2="268" />
+<line class="c-grid-soft" x1="415.0" y1="16" x2="415.0" y2="268" />
+<line class="c-grid-soft" x1="486.8" y1="16" x2="486.8" y2="268" />
+<line class="c-grid-soft" x1="558.6" y1="16" x2="558.6" y2="268" />
+<line class="c-grid-soft" x1="630.4" y1="16" x2="630.4" y2="268" />
+<line class="c-grid-soft" x1="702.2" y1="16" x2="702.2" y2="268" />
+<line class="c-grid-soft" x1="774.0" y1="16" x2="774.0" y2="268" />
+<text x="44.0" y="289" text-anchor="start">Mar 08</text>
+<text x="127.8" y="289" text-anchor="middle">Jun 08</text>
+<rect class="p-range" x="122.8" y="94.1" width="10" height="14.6" rx="5"><title>Jun 2008: mean 1016.7 hPa, range 1015.6–1020.2 hPa</title></rect>
+<circle class="p-mean" cx="127.8" cy="105.0" r="3" />
+<rect class="p-range" x="146.7" y="67.9" width="10" height="104.0" rx="5"><title>Jul 2008: mean 1014.9 hPa, range 995.5–1028.5 hPa</title></rect>
+<circle class="p-mean" cx="151.7" cy="110.7" r="3" />
+<rect class="p-range" x="170.6" y="99.1" width="10" height="92.0" rx="5"><title>Aug 2008: mean 1010.9 hPa, range 989.4–1018.6 hPa</title></rect>
+<circle class="p-mean" cx="175.6" cy="123.5" r="3" />
+<text x="199.6" y="289" text-anchor="middle">Sep 08</text>
+<rect class="p-range" x="194.6" y="42.6" width="10" height="148.1" rx="5"><title>Sep 2008: mean 1018.5 hPa, range 989.5–1036.6 hPa</title></rect>
+<circle class="p-mean" cx="199.6" cy="99.4" r="3" />
+<rect class="p-range" x="218.5" y="46.3" width="10" height="124.4" rx="5"><title>Oct 2008: mean 1017.4 hPa, range 995.9–1035.4 hPa</title></rect>
+<circle class="p-mean" cx="223.5" cy="103.1" r="3" />
+<rect class="p-range" x="242.5" y="36.1" width="10" height="144.3" rx="5"><title>Nov 2008: mean 1016.4 hPa, range 992.8–1038.6 hPa</title></rect>
+<circle class="p-mean" cx="247.5" cy="106.1" r="3" />
+<text x="271.4" y="289" text-anchor="middle">Dec 08</text>
+<rect class="p-range" x="266.4" y="27.9" width="10" height="183.5" rx="5"><title>Dec 2008: mean 1021.7 hPa, range 983.0–1041.2 hPa</title></rect>
+<circle class="p-mean" cx="271.4" cy="89.4" r="3" />
+<rect class="p-range" x="290.3" y="45.3" width="10" height="201.3" rx="5"><title>Jan 2009: mean 1015.1 hPa, range 971.8–1035.7 hPa</title></rect>
+<circle class="p-mean" cx="295.3" cy="110.3" r="3" />
+<rect class="p-range" x="314.3" y="47.3" width="10" height="171.9" rx="5"><title>Feb 2009: mean 1017.9 hPa, range 980.5–1035.1 hPa</title></rect>
+<circle class="p-mean" cx="319.3" cy="101.5" r="3" />
+<text x="343.2" y="289" text-anchor="middle">Mar 09</text>
+<rect class="p-range" x="338.2" y="47.7" width="10" height="162.3" rx="5"><title>Mar 2009: mean 1015.3 hPa, range 983.4–1034.9 hPa</title></rect>
+<circle class="p-mean" cx="343.2" cy="109.6" r="3" />
+<rect class="p-range" x="362.1" y="67.6" width="10" height="105.6" rx="5"><title>Apr 2009: mean 1013.5 hPa, range 995.1–1028.6 hPa</title></rect>
+<circle class="p-mean" cx="367.1" cy="115.2" r="3" />
+<rect class="p-range" x="386.1" y="59.6" width="10" height="95.3" rx="5"><title>May 2009: mean 1017.6 hPa, range 1000.9–1031.2 hPa</title></rect>
+<circle class="p-mean" cx="391.1" cy="102.2" r="3" />
+<text x="415.0" y="289" text-anchor="middle">Jun 09</text>
+<rect class="p-range" x="410.0" y="67.8" width="10" height="96.3" rx="5"><title>Jun 2009: mean 1015.2 hPa, range 998.0–1028.5 hPa</title></rect>
+<circle class="p-mean" cx="415.0" cy="110.0" r="3" />
+<rect class="p-range" x="433.9" y="75.6" width="10" height="77.0" rx="5"><title>Jul 2009: mean 1013.4 hPa, range 1001.6–1026.1 hPa</title></rect>
+<circle class="p-mean" cx="438.9" cy="115.4" r="3" />
+<rect class="p-range" x="457.9" y="80.4" width="10" height="62.6" rx="5"><title>Aug 2009: mean 1016.9 hPa, range 1004.7–1024.5 hPa</title></rect>
+<circle class="p-mean" cx="462.9" cy="104.4" r="3" />
+<text x="486.8" y="289" text-anchor="middle">Sep 09</text>
+<rect class="p-range" x="481.8" y="33.6" width="10" height="138.3" rx="5"><title>Sep 2009: mean 1022.8 hPa, range 995.5–1039.4 hPa</title></rect>
+<circle class="p-mean" cx="486.8" cy="85.8" r="3" />
+<rect class="p-range" x="505.7" y="47.8" width="10" height="122.6" rx="5"><title>Oct 2009: mean 1018.6 hPa, range 996.0–1034.9 hPa</title></rect>
+<circle class="p-mean" cx="510.7" cy="99.1" r="3" />
+<rect class="p-range" x="529.7" y="86.1" width="10" height="112.7" rx="5"><title>Nov 2009: mean 1001.2 hPa, range 987.0–1022.8 hPa</title></rect>
+<circle class="p-mean" cx="534.7" cy="153.9" r="3" />
+<text x="558.6" y="289" text-anchor="middle">Dec 09</text>
+<text x="630.4" y="289" text-anchor="middle">Mar 10</text>
+<rect class="p-range" x="625.4" y="142.8" width="10" height="41.4" rx="5"><title>Mar 2010: mean 998.1 hPa, range 991.6–1004.7 hPa</title></rect>
+<circle class="p-mean" cx="630.4" cy="163.9" r="3" />
+<rect class="p-range" x="649.4" y="48.6" width="10" height="107.9" rx="5"><title>Apr 2010: mean 1018.9 hPa, range 1000.4–1034.7 hPa</title></rect>
+<circle class="p-mean" cx="654.4" cy="98.2" r="3" />
+<rect class="p-range" x="673.3" y="60.7" width="10" height="81.9" rx="5"><title>May 2010: mean 1016.1 hPa, range 1004.8–1030.8 hPa</title></rect>
+<circle class="p-mean" cx="678.3" cy="107.0" r="3" />
+<text x="702.2" y="289" text-anchor="middle">Jun 10</text>
+<rect class="p-range" x="697.2" y="71.7" width="10" height="91.5" rx="5"><title>Jun 2010: mean 1015.6 hPa, range 998.3–1027.3 hPa</title></rect>
+<circle class="p-mean" cx="702.2" cy="108.7" r="3" />
+<rect class="p-range" x="721.2" y="75.8" width="10" height="89.9" rx="5"><title>Jul 2010: mean 1014.1 hPa, range 997.5–1026.0 hPa</title></rect>
+<circle class="p-mean" cx="726.2" cy="113.2" r="3" />
+<rect class="p-range" x="745.1" y="79.6" width="10" height="95.3" rx="5"><title>Aug 2010: mean 1010.3 hPa, range 994.6–1024.8 hPa</title></rect>
+<circle class="p-mean" cx="750.1" cy="125.2" r="3" />
+<text x="786.0" y="289" text-anchor="end">Sep 10</text>
+<rect class="p-range" x="769.0" y="79.1" width="10" height="98.9" rx="5"><title>Sep 2010: mean 1011.6 hPa, range 993.6–1025.0 hPa</title></rect>
+<circle class="p-mean" cx="774.0" cy="121.1" r="3" />
+</svg>
+</div>
+<figcaption><strong>Monthly pressure range, June 2008 to September 2010.</strong> Bars span each month&rsquo;s minimum to maximum; dots mark the monthly mean. June 2008 is a partial month (the pressure sensor came online on 24 June), and blank months are missing from the archive.</figcaption>
+</figure>
+
+<h2 id="monthly">Monthly summary</h2>
+<p>Every calendar month in the archive window, including the three months absent from the files. Temperature is in &deg;C, pressure in hPa and wind in mph. Dashes mark a metric that was missing or too sparse to summarise: temperatures need at least 10 valid readings in a month, and the wind maximum needs at least 100 non-zero samples.</p>
+<div class="table-wrap compact">
+<table>
+<thead>
+<tr><th scope="col">Month</th><th scope="col" class="num">Records</th><th scope="col" class="num">Temp days</th><th scope="col" class="num">Mean °C</th><th scope="col" class="num">Min °C</th><th scope="col" class="num">Max °C</th><th scope="col" class="num">Mean hPa</th><th scope="col" class="num">Max mph</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mar 2008</th><td class="num">1,383</td><td class="num">15</td><td class="num">6.1</td><td class="num">−2.7</td><td class="num">19.6</td><td class="num">—</td><td class="num">49.5</td></tr>
+<tr><th scope="row">Apr 2008</th><td class="num">2,880</td><td class="num">30</td><td class="num">9.9</td><td class="num">−2.8</td><td class="num">26.7</td><td class="num">—</td><td class="num">37.3</td></tr>
+<tr><th scope="row">May 2008</th><td class="num">2,682</td><td class="num">30</td><td class="num">16.7</td><td class="num">1.2</td><td class="num">33.9</td><td class="num">—</td><td class="num">61.4</td></tr>
+<tr><th scope="row">Jun 2008</th><td class="num">1,853</td><td class="num">24</td><td class="num">17.4</td><td class="num">6.3</td><td class="num">37.6</td><td class="num">1016.7</td><td class="num">45.3</td></tr>
+<tr><th scope="row">Jul 2008</th><td class="num">2,668</td><td class="num">28</td><td class="num">19.3</td><td class="num">9.0</td><td class="num">38.2</td><td class="num">1014.9</td><td class="num">49.2</td></tr>
+<tr><th scope="row">Aug 2008</th><td class="num">1,081</td><td class="num">12</td><td class="num">18.4</td><td class="num">11.1</td><td class="num">34.0</td><td class="num">1010.9</td><td class="num">27.6</td></tr>
+<tr><th scope="row">Sep 2008</th><td class="num">2,189</td><td class="num">25</td><td class="num">14.3</td><td class="num">4.4</td><td class="num">28.3</td><td class="num">1018.5</td><td class="num">32.5</td></tr>
+<tr><th scope="row">Oct 2008</th><td class="num">2,860</td><td class="num">31</td><td class="num">10.8</td><td class="num">−2.1</td><td class="num">26.0</td><td class="num">1017.4</td><td class="num">45.9</td></tr>
+<tr><th scope="row">Nov 2008</th><td class="num">2,850</td><td class="num">30</td><td class="num">7.8</td><td class="num">−3.6</td><td class="num">17.9</td><td class="num">1016.4</td><td class="num">37.9</td></tr>
+<tr><th scope="row">Dec 2008</th><td class="num">2,918</td><td class="num">31</td><td class="num">4.3</td><td class="num">−6.5</td><td class="num">14.1</td><td class="num">1021.7</td><td class="num">34.4</td></tr>
+<tr><th scope="row">Jan 2009</th><td class="num">2,888</td><td class="num">31</td><td class="num">3.2</td><td class="num">−7.3</td><td class="num">13.4</td><td class="num">1015.1</td><td class="num">53.7</td></tr>
+<tr><th scope="row">Feb 2009</th><td class="num">2,629</td><td class="num">28</td><td class="num">4.8</td><td class="num">−3.8</td><td class="num">19.6</td><td class="num">1017.9</td><td class="num">41.8</td></tr>
+<tr><th scope="row">Mar 2009</th><td class="num">2,884</td><td class="num">31</td><td class="num">8.2</td><td class="num">−3.1</td><td class="num">23.8</td><td class="num">1015.3</td><td class="num">49.2</td></tr>
+<tr><th scope="row">Apr 2009</th><td class="num">2,825</td><td class="num">30</td><td class="num">12.3</td><td class="num">0.7</td><td class="num">29.6</td><td class="num">1013.5</td><td class="num">40.5</td></tr>
+<tr><th scope="row">May 2009</th><td class="num">2,891</td><td class="num">31</td><td class="num">14.9</td><td class="num">3.4</td><td class="num">36.0</td><td class="num">1017.6</td><td class="num">45.6</td></tr>
+<tr><th scope="row">Jun 2009</th><td class="num">2,294</td><td class="num">29</td><td class="num">18.6</td><td class="num">5.1</td><td class="num">40.1</td><td class="num">1015.2</td><td class="num">33.1</td></tr>
+<tr><th scope="row">Jul 2009</th><td class="num">2,732</td><td class="num">31</td><td class="num">18.8</td><td class="num">9.5</td><td class="num">39.5</td><td class="num">1013.4</td><td class="num">23.5</td></tr>
+<tr><th scope="row">Aug 2009</th><td class="num">2,618</td><td class="num">31</td><td class="num">19.6</td><td class="num">8.7</td><td class="num">37.2</td><td class="num">1016.9</td><td class="num">—</td></tr>
+<tr><th scope="row">Sep 2009</th><td class="num">2,843</td><td class="num">30</td><td class="num">16.2</td><td class="num">6.8</td><td class="num">33.9</td><td class="num">1022.8</td><td class="num">—</td></tr>
+<tr><th scope="row">Oct 2009</th><td class="num">2,277</td><td class="num">28</td><td class="num">12.3</td><td class="num">0.4</td><td class="num">24.9</td><td class="num">1018.6</td><td class="num">—</td></tr>
+<tr><th scope="row">Nov 2009</th><td class="num">610</td><td class="num">10</td><td class="num">8.9</td><td class="num">1.2</td><td class="num">16.9</td><td class="num">1001.2</td><td class="num">—</td></tr>
+<tr class="gap"><th scope="row">Dec 2009</th><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr class="gap"><th scope="row">Jan 2010</th><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr class="gap"><th scope="row">Feb 2010</th><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><th scope="row">Mar 2010</th><td class="num">55</td><td class="num">1</td><td class="num">4.6</td><td class="num">1.7</td><td class="num">7.5</td><td class="num">998.1</td><td class="num">—</td></tr>
+<tr><th scope="row">Apr 2010</th><td class="num">2,846</td><td class="num">21</td><td class="num">10.5</td><td class="num">0.4</td><td class="num">29.4</td><td class="num">1018.9</td><td class="num">—</td></tr>
+<tr><th scope="row">May 2010</th><td class="num">3,992</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1016.1</td><td class="num">—</td></tr>
+<tr><th scope="row">Jun 2010</th><td class="num">3,570</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1015.6</td><td class="num">38.2</td></tr>
+<tr><th scope="row">Jul 2010</th><td class="num">3,474</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1014.1</td><td class="num">—</td></tr>
+<tr><th scope="row">Aug 2010</th><td class="num">4,073</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1010.3</td><td class="num">—</td></tr>
+<tr><th scope="row">Sep 2010</th><td class="num">3,429</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1011.6</td><td class="num">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="data-notes">Data notes</h2>
+<p class="callout"><strong>A note on the temperature extremes.</strong> The primary temperature sensor was not housed in a standard Stevenson screen, and afternoon peaks on sunny days read high: the 40.1 °C logged on 30 June 2009 is well above official local maxima for that day. Treat absolute temperature peaks as station readings rather than meteorological records; daily and monthly means are much less sensitive to these short spikes.</p>
+<ul>
+<li><strong>Files and timestamps.</strong> 28 headerless monthly CSVs, <code>WeatherData_Mar08.csv</code> to <code>WeatherData_Sep10.csv</code>, hold 72,294 data rows; a stray <code>File Write End</code> line in May 2008 and blank lines were ignored. <code>uts</code> is Unix time and all dates and hours here are Europe/London local time. The nominal interval was 15 minutes, though actual spacing drifted between about 13 and 15 minutes and forwarded hits occasionally duplicated a sample.</li>
+<li><strong>Temperature.</strong> Values of 0.0 and 85.0 °C were treated as missing (85.0 is the DS18B20 reset value and dominates May&ndash;September 2010), as were impossible values such as 64.0 and 69.0 °C in August 2010. Valid readings were restricted to -25 to 50 °C. The usable series ends on 21 April 2010.</li>
+<li><strong>Other sensors.</strong> The second temperature channel (<code>temp2</code>) was erratic after October 2009 and stuck at 14.0 °C in April&ndash;May 2010, and the documentation records the humidity sensor as non-functional; neither is plotted. The photodiode lux channel (<code>light2</code>) only has usable daylight coverage from July 2009 onward, while the LDR channel (<code>light</code>, 0&ndash;255) is present whenever the station was logging.</li>
+<li><strong>Wind.</strong> The archive stores <code>wind_spd</code> in anemometer RPM-style counts; multiply by 0.1071 for mph. Wind summaries and the wind rose use March 2008&ndash;July 2009, when the anemometer was reliable; after that it mostly logged zero, with brief bursts in May&ndash;June 2010.</li>
+<li><strong>Pressure.</strong> Stored in hPa (equivalent to millibars). A handful of isolated 5&ndash;10 hPa jumps within 15 minutes &mdash; mostly in February 2009 and August 2010 &mdash; look like sensor glitches rather than weather; no smoothing was applied, though monthly means are barely affected.</li>
+<li><strong>Rain.</strong> The rain gauge only produced plausible readings intermittently between July 2008 and May 2009 (33 days), plus two 16,384 sentinel readings and a single 75 mm count in 15 minutes; it is not treated as a complete rainfall record and is not charted.</li>
+</ul>
+<p>The data is available to download in two forms. <a href="/media/data/sgs-weather-archive-csv.zip">sgs-weather-archive-csv.zip</a> (0.9 MB) contains the 28 original monthly CSV files exactly as they were exported, plus a README explaining the columns; <a href="/media/data/sgs-weather-archive.csv">sgs-weather-archive.csv</a> (3.9 MB, 72,294 rows plus header) is the same 72,294 readings merged into a single file, normalised to the final 13-column layout with blanks where early files had fewer fields. Columns are <code>uts</code>, <code>moisture</code>, <code>light_ldr</code>, <code>wind_spd_rpm</code>, <code>wind_dir_deg</code>, <code>temp_c</code>, <code>pressure_hpa</code>, <code>humidity_raw</code>, <code>batt_v</code>, <code>temp2_c</code>, <code>rain_mm</code>, <code>light2_lux</code> and <code>ip</code>. Both are released for anyone who wants to explore the record.</p>
+
+<h2 id="history">Station history</h2>
 <p>The first generation station was a standalone battery powered datalogging system. It was built for a school project, taking around three months to design and build. Everything was built from scratch, the casings and sensors were either vacuum formed or CAD/CAM milled from HIPS.</p>
-
 <p>The electronics was microcontroller based (PICAXE 18X originally) and used a DS1307 to log data to EEPROM once every fifteen minutes.</p>
-
-<p>After the school project finished, work on the station continued until it became generation three, which lasted two years until it was finally taken offline in early 2011. The system updated to the internet every fifteen minutes. The PICAXE sent a serial string to a Lantronix XPORT that called a PHP script on this server (hexoc.com). The PHP page's query string contained all the variables from the sensors. PHP and MySQL systems then kicked in to adjust ADC reads and other such things, before data was stored in the database. One month of data was stored there, after which data was archived to CSV files by cron.</p>
-
+<p>After the school project finished, work on the station continued until it became generation three, which lasted two years until it was finally taken offline in early 2011. The system updated to the internet every fifteen minutes. The PICAXE sent a serial string to a Lantronix XPORT that called a PHP script on this server (hexoc.com). The PHP page&rsquo;s query string contained all the variables from the sensors. PHP and MySQL systems then kicked in to adjust ADC reads and other such things, before data was stored in the database. One month of data was stored there, after which data was archived to CSV files by cron.</p>
 <p>The third generation station runs a PICAXE 28X1 which allows hardware based serial IO. The clock was upgraded to a more accurate model (DS3231). The PCB was on its second revision. The XPORT drew a relatively large amount of current, so the PICAXE could switch it on and off when required. The XPORT and power electronics (eg. regulators) sat in a nearby greenhouse, connected to the station via a 5m lead. A 50m ethernet patch lead ran under the floor to connect the XPORT to the school network.</p>
+<p>Built by <a href="https://matt.brejza.com" target="_blank" rel="noopener">Matt Brejza</a>, <a href="/index.html">Jon Sowman</a> and <a href="https://benoxley.com" target="_blank" rel="noopener">Ben Oxley</a> between 2007&ndash;11. More detail on the hardware and website is in the <a href="/sgs/weatherdocs.html">technical documentation</a>.</p>
+<figure>
+<picture><source srcset="/media/images/weather.webp" type="image/webp"><img src="/media/images/weather.jpg" alt="The SGS Weather Station hardware" width="477" height="358" loading="lazy" decoding="async" /></picture>
+<figcaption>The SGS Weather Station at Sutton Grammar School.</figcaption>
+</figure>
 
-<p>Built by <a href="http://matt.brejza.com" target="_blank">Matt Brejza</a>,
-<a href="/index.html">Jon Sowman</a> and <a
-    href="http://benoxley.com" target="_blank">Ben Oxley</a> between 2007-11.</p>
-
-<p><br />
-<img alt="" style="width: 477px; height: 358px;" src="/media/images/weather.jpg" /></p>  </div><!--span-->
-</div><!--row-->
-
-      <hr>
-      <footer>
-                <p>Created by <a href="http://jonsowman.com">Jon Sowman</a></p>
-              </footer>
-    </div> <!-- /container -->
-
-     
-    
-                    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.0/jquery.min.js"></script>
-    <script src="/media/js/libs/less.js" type="text/javascript"></script>
-    <script>window.jQuery || document.write('<script src="/media/js/libs/jquery-1.10.1.min.js">\x3C/script>')</script>
-    
-        <script src="/media/js/libs/bootstrap.min.js"></script>
-        
-        
-
-    <!--[if lt IE 7 ]>
-      <script src="/media/js/libs/dd_belatedpng.js"></script>
-      <script>DD_belatedPNG.fix('img, .png_bg'); // Fix any <img> or .png_bg bg-images. Also, please read goo.gl/mZiyb </script>
-    <![endif]-->
-
-
-
-      </body>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
 </html>

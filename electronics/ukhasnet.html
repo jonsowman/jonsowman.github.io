@@ -1,132 +1,186 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-        <meta charset="">
-    <title>Altimeter Datalogger | jonsowman</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Test description">
-    <meta name="author" content="">
-
-        <!--[if lt IE 9]>
-      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
-        <link href="/media/css/bootstrap.css" rel="stylesheet">
-    <style type="text/css">
-        body {
-            padding-top: 60px;
-            padding-bottom: 40px;
-        }
-        .sidebar-nav {
-            padding: 9px 0;
-        }
-
-        @media (max-width: 980px) {
-            /* Enable use of
-            floated navbar
-            text */
-            .navbar-text.pull-right
-            {
-                float:
-                none;
-                padding-left:
-                5px;
-                padding-right:
-                5px;
-            }
-        }
-    </style>
-    <link href="/media/css/variables.less" rel="stylesheet">
-    <link href="/media/css/bootswatch.less" rel="stylesheet">
-    <link href="/media/css/hexoc.css" rel="stylesheet">
-        
-            <link rel="shortcut icon" href="/media/img/favicon.ico">
-    <link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/media/img/appleimgim-touch-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/media/img/apple-touch-icon-114x114.png">
-        
-        
-                  </head>
-
-  <body class="ukhasnet">
-
-    <div class="navbar navbar-inverse navbar-fixed-top">
-    <div class="navbar-inner">
-    <div class="container">
-      <a class="brand" href="/">jonsowman</a>
-      <div class="nav-collapse collapse">
-                <ul class="nav">
-<li><a href="/">Home</a></li><li class="active"><a href="/electronics">Electronics</a></li><li><a href="/sgs">SGS Weather</a></li><li><a href="/apex">Apex</a></li><li><a href="/hab">HAB</a></li></ul>
-      </div>
-    </div>
-  </div>
-  </div>
-
-<div class="row">
-    <div class="container">
-        <ul class="breadcrumb">
-<li>
-<a href="/">Home</a>
-</li>
-<span class="separator">/</span>
-    <li>
-    <a href="/electronics">Electronics</a>
-<span class="separator">/</span></li>
-<li class="active">
-Altimeter Datalogger
-</li>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UKHASnet Low Power Mesh Network | Jon Sowman</title>
+<meta name="description" content="Documentation for fc-node3, a single-AAA, solar-capable temperature sensor node for the UKHASnet 869.5 MHz low-power mesh network.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/electronics/ukhasnet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="UKHASnet Low Power Mesh Network | Jon Sowman">
+<meta property="og:description" content="Documentation for fc-node3, a single-AAA, solar-capable temperature sensor node for the UKHASnet 869.5 MHz low-power mesh network.">
+<meta property="og:url" content="https://jonsowman.com/electronics/ukhasnet.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/" aria-current="page">Projects</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/about/">About</a></li>
 </ul>
-    </div>
+</nav>
 </div>
-
-
-    <div class="container" id="top">
-      
-<div class="row">
-  <div class="span2">
-    <div class="well sidebar-nav">
-            <ul class="nav nav-list">
-    <li class="nav-header">Electronics Projects</li>
-
-<li><a href="/electronics/ultrasound.html">Ultrasound Ranger</a></li><li><a href="/electronics/altimeter.html">Altitude Logger</a></li><li><a href="/electronics/spirit_level.html">Digital Spirit Level</a></li><li class="active"><a href="/electronics/ukhasnet.html">UKHASnet</a></li>
-
-
-
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/electronics/">Electronics</a></li>
+<li aria-current="page">UKHASnet Low Power Mesh Network</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="Electronics Projects">
+<p class="side-title">Electronics Projects</p>
+<ul>
+<li><a href="/electronics/ultrasound.html">Ultrasound Ranger</a></li>
+<li><a href="/electronics/altimeter.html">Altitude Logger</a></li>
+<li><a href="/electronics/spirit_level.html">Digital Spirit Level</a></li>
+<li><a href="/electronics/ukhasnet.html" class="active" aria-current="page">UKHASnet</a></li>
 </ul>
-    </div><!--well-->
-  </div><!--span-->
-  <div class="span10">
-      <h1>UKHASnet Low Power Mesh Network</h1>
-
-<p><hr />
-<p>More details at the main site at <a href="http://ukhas.net"
-    target="_blank">http://ukhas.net</a>.</p></p>  </div><!--span-->
-</div><!--row-->
-
-      <hr>
-      <footer>
-                <p>Created by <a href="http://jonsowman.com">Jon Sowman</a></p>
-              </footer>
-    </div> <!-- /container -->
-
-     
-    
-                    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.0/jquery.min.js"></script>
-    <script src="/media/js/libs/less.js" type="text/javascript"></script>
-    <script>window.jQuery || document.write('<script src="/media/js/libs/jquery-1.10.1.min.js">\x3C/script>')</script>
-    
-        <script src="/media/js/libs/bootstrap.min.js"></script>
-        
-        
-
-    <!--[if lt IE 7 ]>
-      <script src="/media/js/libs/dd_belatedpng.js"></script>
-      <script>DD_belatedPNG.fix('img, .png_bg'); // Fix any <img> or .png_bg bg-images. Also, please read goo.gl/mZiyb </script>
-    <![endif]-->
-
-
-
-      </body>
+</nav>
+<nav class="toc" aria-label="On this page">
+<p class="side-title">On this page</p>
+<ul>
+<li class="toc-h2"><a href="#ukhasnet-in-brief">UKHASnet in brief</a></li>
+<li class="toc-h2"><a href="#hardware">Hardware</a></li>
+<li class="toc-h2"><a href="#power-architecture">Power architecture</a></li>
+<li class="toc-h3"><a href="#alkaline-end-of-life-fallback">Alkaline end-of-life fallback</a></li>
+<li class="toc-h2"><a href="#firmware">Firmware</a></li>
+<li class="toc-h3"><a href="#default-configuration">Default configuration</a></li>
+<li class="toc-h2"><a href="#telemetry-packet-format">Telemetry packet format</a></li>
+<li class="toc-h2"><a href="#source-files-and-further-reading">Source files and further reading</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="prose">
+<details class="toc-inline">
+<summary>On this page</summary>
+<ul>
+<li class="toc-h2"><a href="#ukhasnet-in-brief">UKHASnet in brief</a></li>
+<li class="toc-h2"><a href="#hardware">Hardware</a></li>
+<li class="toc-h2"><a href="#power-architecture">Power architecture</a></li>
+<li class="toc-h3"><a href="#alkaline-end-of-life-fallback">Alkaline end-of-life fallback</a></li>
+<li class="toc-h2"><a href="#firmware">Firmware</a></li>
+<li class="toc-h3"><a href="#default-configuration">Default configuration</a></li>
+<li class="toc-h2"><a href="#telemetry-packet-format">Telemetry packet format</a></li>
+<li class="toc-h2"><a href="#source-files-and-further-reading">Source files and further reading</a></li>
+</ul>
+</details>
+<h1 id="ukhasnet-low-power-mesh-network">UKHASnet Low Power Mesh Network</h1>
+<p class="lede">fc-node3 is a compact, solar-capable, transmit-only temperature sensor node for the UKHASnet 869.5 MHz low-power mesh network. It is designed to run for long periods from a single AAA cell by sleeping on a reservoir capacitor, leaving its boost regulator enabled for only around 0.1% of the time.</p>
+<p>UKHASnet is a simple, low-cost wireless network for low-power licence-exempt radio modules. It is intended both as a local ground network for applications such as remote temperature sensing and as a communications link for high-altitude balloons and other unattended platforms. Nodes exchange human-readable ASCII packets and repeat packets from neighbours without maintaining routing state. See <a href="https://ukhas.net/">ukhas.net</a> for the network overview, live map, node list, packet feed and community wiki.</p>
+<figure>
+<picture><source srcset="/media/images/fcnode3.webp" type="image/webp"><img src="/media/images/fcnode3.jpg" alt="fc-node3 circuit board with a single AAA battery fitted and a wire antenna attached" width="518" height="389" loading="lazy" decoding="async" /></picture>
+<figcaption>fc-node3 r1.1 with a single AAA cell fitted and a wire antenna attached.</figcaption>
+</figure>
+<h2 id="ukhasnet-in-brief">UKHASnet in brief</h2>
+<p>The network specification on <a href="https://ukhas.net/">ukhas.net</a> is deliberately minimal:</p>
+<ul>
+<li><strong>Radio:</strong> 2 kbps FSK on 869.5 MHz, allowing cheap, readily available licence-exempt ISM-band transceiver modules to interoperate.</li>
+<li><strong>Packets:</strong> plaintext ASCII fields make traffic human-readable. Repeating borrows from APRS: a receiving node re-broadcasts a packet with its own identifier appended, without maintaining a routing table.</li>
+<li><strong>Reach:</strong> 65 km line-of-sight range was demonstrated at EMF 2014 using wire antennas and nodes built the same day.</li>
+</ul>
+<p>The site&rsquo;s example sensor packet is <code>1mT18.7H72.9V4.55[S01]</code>; after a node with identifier <code>R01</code> repeats it, the packet carries the repeater identifier appended. fc-node3 follows the same ASCII convention and reports battery voltage, temperature, configuration and its node ID in each packet.</p>
+<h2 id="hardware">Hardware</h2>
+<p>fc-node3 is the third board in the UKHASnet film canister (scraper) node series. The wiki describes the design as a very small, very low-power transmit-only solar sensor node; fc-node3 adds a DS18B20 footprint and onboard clips for a single AAA cell. The board is marked <strong>fc-node3</strong>, <strong>fc3</strong> and <strong>r1.1</strong>, dated <strong>April 2017</strong>. It is a two-layer, 48 &times; 23 mm PCB; the Eagle schematic and board files are in the repository.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Subsystem</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td>Microcontroller</td><td>ATtiny44A/44V AVR in an SO14 package, clocked at 1 MHz (the Makefile targets <code>attiny44a</code>). The UKHASnet wiki specifies the &minus;V variant because operation down to 1.8 V is part of the design.</td></tr>
+<tr><td>Radio</td><td>HopeRF RFM69HW transceiver operating on 869.5 MHz, with a wire antenna connection at JP1.</td></tr>
+<tr><td>Temperature sensor</td><td>DS18B20 1-Wire digital thermometer in a TO-92 package. Its supply is switched from PA7, and R5 pulls the DQ data line up to that switched supply.</td></tr>
+<tr><td>Optional humidity sensor</td><td>HTU21D footprint on the I&sup2;C pins (PA4/PA6), with pull-ups R6 and R7 to VCC. The supplied firmware uses the DS18B20 and does not use this footprint.</td></tr>
+<tr><td>Power supply</td><td>Single AAA cell, MCP1640 boost regulator, 4.7 &micro;H inductor, 100 &micro;F reservoir capacitor and a two-pin solar panel input via diode D1. The silkscreen advises keeping panel short-circuit current at or below one tenth of battery capacity.</td></tr>
+<tr><td>Battery monitoring</td><td>The battery rail (VBATT) goes directly to ADC0 (PA0). A BU49x voltage detector monitors the regulator output and drives INT0 (PB2).</td></tr>
+<tr><td>Programming</td><td>2&times;3 AVR ISP header J1 and test points TP1&ndash;TP7.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="power-architecture">Power architecture</h2>
+<p>The design is optimised for long life from a single AAA cell. The MCP1640 boosts the cell to a nominal 3.3 V rail (VCC). A 100 &micro;F reservoir capacitor on VCC supplies the microcontroller and radio while the regulator is off; because the regulator&rsquo;s quiescent current is not negligible, the wiki estimates that it is enabled for only about 0.1% of the time in normal operation.</p>
+<ol>
+<li>R3 pulls the MCP1640 enable pin (EN) weakly to the battery rail, so inserting a cell starts the regulator and charges the reservoir capacitor.</li>
+<li>The AVR boots, waits 1 s for the reservoir to charge, initialises the radio, puts it to sleep and shuts down unused peripherals using the AVR power reduction register.</li>
+<li>In normal mode the firmware drives EN low and enters power-down sleep with the INT0 low-level interrupt enabled. The AVR output latch retains its state while the core is stopped, so the regulator stays disabled.</li>
+<li>As the reservoir discharges, the BU49x voltage detector pulls INT0 low when its threshold is reached. The AVR wakes and releases EN to high impedance so R3 can restart the regulator. If the detector is still asserted after the 50 ms recharge delay, the cycle repeats until the reservoir has recovered.</li>
+</ol>
+<p>The main loop counts wake cycles and transmits every <code>WAKE_FREQ</code> (5 by default) wakes. A source comment estimates a wake roughly every 30 seconds depending on hardware and climate.</p>
+<h3 id="alkaline-end-of-life-fallback">Alkaline end-of-life fallback</h3>
+<p>The firmware source notes that the MCP1640 can operate from a cell down to about 0.35 V but may only start above about 0.8 V in the worst case. To drain more of an alkaline cell&rsquo;s remaining capacity rather than cycling the regulator, fc-node3 selects between two power modes after each transmission:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Value</th><th scope="col">Behaviour</th></tr></thead>
+<tbody>
+<tr><td><code>MODE_BOOSTOFF</code></td><td><code>1</code></td><td>Default mode. The regulator is disabled between wake cycles and the node sleeps on the reservoir capacitor as described above.</td></tr>
+<tr><td><code>MODE_WDT</code></td><td><code>0</code></td><td>Entered when the measured battery voltage is below 1350 mV. The regulator is left enabled and the ATtiny sleeps in power-down with the watchdog timer, using 8 s watchdog wake-ups; eight wake-ups make one main-loop iteration (about 64 s). The node returns to <code>MODE_BOOSTOFF</code> when battery voltage rises above 1400 mV (50 mV hysteresis).</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="firmware">Firmware</h2>
+<p>The firmware is bare-metal AVR C for the ATtiny44, built with <code>avr-gcc</code> for 1 MHz operation and no Arduino runtime. The RFM69 driver was ported to bare-metal AVR and uses bit-banged SPI; the DS18B20 driver is based on Davide Gironi&rsquo;s 1-Wire library. The Makefile builds with <code>-Os</code>, provides <code>all</code>, <code>flash</code>, <code>eeprom</code>, <code>fuse</code> and <code>install</code> targets, and programs through an AVRISP mkII with <code>avrdude</code> (<code>lfuse 0x62</code>, <code>hfuse 0xDF</code>). Prebuilt <code>main.hex</code>, <code>main.eep</code> and <code>main.elf</code> are present in the repository.</p>
+<p>At startup the node waits 1 s for the reservoir capacitor to charge, configures the regulator enable pin, disables pull-ups, powers down the DS18B20, and retries <code>rf69_init()</code> until the radio responds. It then puts the radio into sleep mode and shuts down the timer, USI and ADC in the power reduction register. <code>wakes</code> starts at <code>WAKE_FREQ</code>, so the first packet is transmitted immediately. On each transmission the node measures battery voltage and temperature, builds the ASCII packet, transmits it, waits 10 ms for the power amplifier to turn off and the capacitor to recover, advances the sequence character, and updates the power mode. The ADC and DS18B20 are powered only while a measurement is being taken.</p>
+<h3 id="default-configuration">Default configuration</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>NODE_ID</code></td><td><code>JH9</code></td><td>Node identifier appended to each packet.</td></tr>
+<tr><td><code>HOPS</code></td><td><code>1</code></td><td>Hop/repeat setting written at the start of each packet.</td></tr>
+<tr><td><code>WAKE_FREQ</code></td><td><code>5</code></td><td>Wake cycles counted per transmission interval.</td></tr>
+<tr><td><code>TX_POWER_DBM</code></td><td><code>10</code></td><td>Transmit power in dBm.</td></tr>
+<tr><td><code>POWER_MODE_WDT_THRESH</code></td><td><code>1350</code> mV</td><td>Battery voltage below which the node enters <code>MODE_WDT</code>.</td></tr>
+<tr><td><code>POWER_MODE_WDT_HYST</code></td><td><code>50</code> mV</td><td>Hysteresis above the threshold before returning to <code>MODE_BOOSTOFF</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="telemetry-packet-format">Telemetry packet format</h2>
+<p>fc-node3 transmits a variable-length ASCII packet compatible with the UKHASnet convention described in its source:</p>
+<pre><code>&lt;HOPS&gt;&lt;SEQ&gt;V&lt;battery_mV&gt;T&lt;temperature&gt;X&lt;wake&gt;,&lt;tx_power&gt;,&lt;mode&gt;[&lt;node_id&gt;]</code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>HOPS</code></td><td>Hop/repeat setting, <code>1</code> in the default configuration.</td></tr>
+<tr><td><code>SEQ</code></td><td>Rolling sequence character. It starts at <code>a</code>, increments through the alphabet after each transmission and wraps from <code>z</code> back to <code>b</code>.</td></tr>
+<tr><td><code>V...</code></td><td>Battery voltage in millivolts, measured on VBATT through ADC0.</td></tr>
+<tr><td><code>T...</code></td><td>DS18B20 temperature in degrees Celsius, formatted to one decimal place.</td></tr>
+<tr><td><code>Xw,p,m</code></td><td>Custom fields: wake frequency (<code>5</code>), transmit power (<code>10</code> dBm) and the power mode in use when the packet was built (<code>0</code> = <code>MODE_WDT</code>, <code>1</code> = <code>MODE_BOOSTOFF</code>).</td></tr>
+<tr><td><code>[ID]</code></td><td>Node identifier in square brackets, <code>JH9</code> in the supplied firmware.</td></tr>
+</tbody>
+</table>
+</div>
+<p>With the default settings, an example packet is <code>1aV1450T18.7X5,10,1[JH9]</code> (field values illustrative).</p>
+<h2 id="source-files-and-further-reading">Source files and further reading</h2>
+<ul>
+<li><a href="https://ukhas.net/">UKHASnet</a> &mdash; network overview, map, node list and live packet feed.</li>
+<li><a href="https://www.ukhas.net/wiki/">UKHASnet wiki</a> and the <a href="https://www.ukhas.net/wiki/jon:fcnode">Film Canister Node page</a> &mdash; community documentation, design rationale and the fc-node3 revision notes.</li>
+<li><a href="https://github.com/jonsowman/ukhasnet-fc-node/tree/master/fc-node3">fc-node3 on GitHub</a> &mdash; Eagle schematic and PCB files, AVR C firmware, Makefile and prebuilt binaries.</li>
+</ul>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
 </html>
