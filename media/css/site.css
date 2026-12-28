@@ -1800,3 +1800,66 @@ th.num {
     font-size: 0.74rem;
   }
 }
+
+/* ---------- EV Logger data-flow diagram ---------- */
+
+.prose .flow {
+  margin: 1.65rem 0 1.95rem;
+  padding: 1rem 1.05rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+
+.flow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flow text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--text);
+}
+
+.flow .fl-sub {
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+
+.flow .fl-box {
+  fill: var(--bg-alt);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.flow .fl-node {
+  fill: var(--accent);
+  fill-opacity: 0.12;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.flow .fl-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.4;
+  fill: none;
+  color: var(--text-muted);
+}
+
+.prose .flow figcaption {
+  max-width: none;
+  margin: 0.9rem 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.prose .flow figcaption strong {
+  color: var(--text);
+  font-weight: 650;
+}

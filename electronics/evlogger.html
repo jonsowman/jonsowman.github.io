@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Logger | Jon Sowman</title>
+<meta name="description" content="EV Logger: an MSP430F5529 datalogger that samples seven analogue channels and a three-axis accelerometer at 1 kHz to an SD card.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/electronics/evlogger.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="EV Logger | Jon Sowman">
+<meta property="og:description" content="EV Logger: an MSP430F5529 datalogger that samples seven analogue channels and a three-axis accelerometer at 1 kHz to an SD card.">
+<meta property="og:url" content="https://jonsowman.com/electronics/evlogger.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/" aria-current="page">Projects</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/about/">About</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/electronics/">Electronics</a></li>
+<li aria-current="page">EV Logger</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="Electronics Projects">
+<p class="side-title">Electronics Projects</p>
+<ul>
+<li><a href="/electronics/ultrasound.html">Ultrasound Ranger</a></li>
+<li><a href="/electronics/altimeter.html">Altitude Logger</a></li>
+<li><a href="/electronics/spirit_level.html">Digital Spirit Level</a></li>
+<li><a href="/electronics/ukhasnet.html">UKHASnet</a></li>
+<li><a href="/electronics/evlogger.html" class="active" aria-current="page">EV Logger</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="prose">
+<h1 id="ev-logger">EV Logger</h1>
+<p class="lede">An MSP430 datalogger for an electric vehicle, sampling seven analogue channels and a three-axis accelerometer at 1&nbsp;kHz to an SD card.</p>
+<p>The EV Logger is a small datalogging system built around a Texas Instruments MSP430F5529 on the MSP-EXP430F5529LP LaunchPad. It records six analogue channels broken out on the development board, an onboard user potentiometer and a three-axis accelerometer, writing everything to a removable SD card as a binary log that a short Python script converts to CSV. It was built in 2013&ndash;14 as a university project.</p>
+
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/jonsowman/evlogger">Source, schematics and parser on GitHub</a></li>
+<li><a href="https://jonsowman.com/evlogger/">Firmware API documentation</a> (generated with Doxygen)</li>
+</ul>
+
+<h2 id="hardware">Hardware</h2>
+<p>The datalogger runs on the MSP-EXP430F5529LP experimentation board, so the microcontroller, USB programming interface, SD card socket, LCD and buttons are all on the LaunchPad itself. Only the analogue interface to the vehicle is bespoke: two Eagle boards couple the vehicle's current and voltage signals into the LaunchPad's ADC inputs, and the pin headers on the board carry them to the logger.</p>
+<ul>
+<li><strong>Microcontroller:</strong> MSP430F5529 at 25&nbsp;MHz.</li>
+<li><strong>Analogue inputs:</strong> six channels broken out on the board, plus the onboard user potentiometer.</li>
+<li><strong>Accelerometer:</strong> a CMA3000 3-axis part, capable of up to 400&nbsp;Hz.</li>
+<li><strong>Storage:</strong> SD card over SPI, FAT formatted, driven by FatFs.</li>
+<li><strong>User interface:</strong> the LaunchPad's 102&times;96 LCD and two user buttons.</li>
+</ul>
+
+<h3 id="pinout">Pinout</h3>
+<p>The analogue channels and the optional GPS serial port are brought out on the LaunchPad's headers:</p>
+<div class="table-wrap compact">
+<table>
+<thead>
+<tr><th scope="col">Signal</th><th scope="col" class="num">ADC channel</th><th scope="col">Connection</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Analogue in 1</th><td class="num">6</td><td>P6.6 &mdash; header J4 pin 2</td></tr>
+<tr><th scope="row">Analogue in 2</th><td class="num">7</td><td>P6.7 &mdash; header J4 pin 14</td></tr>
+<tr><th scope="row">Analogue in 3</th><td class="num">12</td><td>P7.0 &mdash; header J5 pin 2</td></tr>
+<tr><th scope="row">Analogue in 4</th><td class="num">13</td><td>P7.1 &mdash; header J5 pin 4</td></tr>
+<tr><th scope="row">Analogue in 5</th><td class="num">14</td><td>P7.2 &mdash; header J5 pin 6</td></tr>
+<tr><th scope="row">Analogue in 6</th><td class="num">15</td><td>P7.3 &mdash; header J5 pin 8</td></tr>
+<tr><th scope="row">User potentiometer</th><td class="num">5</td><td>Onboard</td></tr>
+</tbody>
+</table>
+</div>
+<p>GPS can be connected on UCA1 (VCC on J4 pin&nbsp;1, RXD on pin&nbsp;3, TXD on pin&nbsp;5 and GND on pin&nbsp;13), though those pins are shared with the eZ430 programmer and need the jumpers moving.</p>
+
+<h2 id="firmware">Firmware</h2>
+<p>The analogue channels, including the potentiometer, are sampled and logged at 1&nbsp;kHz. The accelerometer is read at the same rate, although its output only actually changes at up to 400&nbsp;Hz. CPU time is kept to a minimum by moving the ADC results with DMA and by reading the accelerometer from an interrupt-driven finite state machine.</p>
+<figure class="flow">
+<svg viewBox="0 0 800 250" role="img" aria-labelledby="evflow-title evflow-desc">
+<title id="evflow-title">EV Logger firmware data flow</title>
+<desc id="evflow-desc">A 1 kHz timer triggers the logging interrupt service routine. Seven ADC channels (moved by DMA) and a three-axis accelerometer collected over SPI are written into a sample buffer, then a 2048-byte ring buffer, and finally to an SD card through the FatFs FAT filesystem.</desc>
+<defs>
+<marker id="evflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+</marker>
+</defs>
+<rect class="fl-box" x="24" y="16" width="150" height="48" rx="8" />
+<text x="99" y="37" text-anchor="middle">ADC</text>
+<text class="fl-sub" x="99" y="54" text-anchor="middle">7 channels &#183; DMA</text>
+<rect class="fl-box" x="190" y="16" width="170" height="48" rx="8" />
+<text x="275" y="37" text-anchor="middle">Accelerometer</text>
+<text class="fl-sub" x="275" y="54" text-anchor="middle">3 axes &#183; SPI, interrupt FSM</text>
+<rect class="fl-node" x="24" y="112" width="336" height="58" rx="8" />
+<text x="192" y="136" text-anchor="middle">Sample buffer</text>
+<text class="fl-sub" x="192" y="156" text-anchor="middle">one 10-channel sample per tick</text>
+<rect class="fl-box" x="396" y="112" width="150" height="58" rx="8" />
+<text x="471" y="136" text-anchor="middle">Ring buffer</text>
+<text class="fl-sub" x="471" y="156" text-anchor="middle">2048 bytes</text>
+<rect class="fl-box" x="570" y="112" width="200" height="58" rx="8" />
+<text x="670" y="136" text-anchor="middle">FatFs &#8594; SD card</text>
+<text class="fl-sub" x="670" y="156" text-anchor="middle">binary log file</text>
+<rect class="fl-box" x="24" y="192" width="336" height="48" rx="8" />
+<text x="192" y="213" text-anchor="middle">Timer</text>
+<text class="fl-sub" x="192" y="230" text-anchor="middle">1 kHz logging tick</text>
+<line class="fl-line" x1="99" y1="64" x2="99" y2="108" marker-end="url(#evflow-arrow)" />
+<line class="fl-line" x1="275" y1="64" x2="275" y2="108" marker-end="url(#evflow-arrow)" />
+<line class="fl-line" x1="362" y1="141" x2="394" y2="141" marker-end="url(#evflow-arrow)" />
+<line class="fl-line" x1="548" y1="141" x2="568" y2="141" marker-end="url(#evflow-arrow)" />
+<line class="fl-line" x1="192" y1="192" x2="192" y2="172" marker-end="url(#evflow-arrow)" />
+</svg>
+<figcaption><strong>How a sample is logged.</strong> A timer interrupts at the logging rate; the interrupt routine hands the previous sample to the ring buffer and starts the next ADC conversion, so fresh data is ready by the following tick.</figcaption>
+</figure>
+<p>The firmware is split into small modules:</p>
+<ul>
+<li><code>main.c</code> &mdash; clears the watchdog, sets up the clock and peripherals, then waits for every subsystem to be ready before handing over to the logger.</li>
+<li><code>logger.c</code> &mdash; the logging loop, SD card and FatFs setup, the generic ring buffer, and the LCD status display (buffer usage, log file size and card utilisation).</li>
+<li><code>adc.c</code> &mdash; configures the ADC and the DMA channel that moves each conversion run into the sample buffer.</li>
+<li><code>accel.c</code> &mdash; drives the CMA3000 over SPI using an interrupt-controlled state machine.</li>
+<li><code>system.c</code> &mdash; the core clock, and a 1&nbsp;ms system tick on Timer&nbsp;A0.</li>
+<li><code>uart.c</code> &mdash; a 9600&nbsp;baud debug output. It busy-waits during transmits, so it is for development only, not for production runs.</li>
+<li><code>mmc.c</code> and <code>ff.c</code> &mdash; the SPI SD card driver and the FatFs FAT filesystem.</li>
+<li><code>inc/HAL/</code> &mdash; the MSP430 hardware abstraction layer from TI's examples, covering the LCD, power management and SD card.</li>
+</ul>
+<p>Samples are staged in a software ring buffer (<code>SD_RINGBUF_LEN</code>, 2048 bytes, kept a multiple of the FAT sector size) before being written out, so that a slow SD card write never stalls sampling.</p>
+
+<h2 id="data">Data and parsing</h2>
+<p>Each sample is ten big-endian 16-bit words &mdash; the seven ADC channels followed by the three accelerometer axes &mdash; which works out at roughly 20&nbsp;kB per second. A short Python script, <code>parser/parse.py</code>, byte-swaps the log and writes it out as CSV with columns <code>ADC0</code>&hellip;<code>ADC6</code>, <code>ACCELX</code>, <code>ACCELY</code> and <code>ACCELZ</code>.</p>
+
+<h2 id="building">Building</h2>
+<p>The firmware builds with the GNU mspgcc toolchain from a Makefile in <code>src/</code>:</p>
+<pre><code>$ make          # build the firmware
+$ make flash    # build, then flash over Spy-Bi-Wire with mspdebug
+$ make clean    # remove object files, dependency files and binaries</code></pre>
+<p>Flashing uses mspdebug over the Spy-Bi-Wire interface. The Makefile assumes a Unix-like toolchain; on Windows you need an IDE (or Cygwin).</p>
+
+<h2 id="credits">Credits</h2>
+<p>Written while studying at the University of Southampton, 2013&ndash;14, and released into the public domain in 2014. The hardware abstraction layer and the FatFs filesystem are third-party code, with their original licences and copyright notices retained in the source.</p>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
+</html>
