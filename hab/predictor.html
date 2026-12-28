@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUSF Landing Predictor | Jon Sowman</title>
+<meta name="description" content="The CUSF landing predictor: a web tool for predicting the flight path and landing location of latex sounding balloons, written for Cambridge University Spaceflight.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/hab/predictor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="CUSF Landing Predictor | Jon Sowman">
+<meta property="og:description" content="The CUSF landing predictor: a web tool for predicting the flight path and landing location of latex sounding balloons, written for Cambridge University Spaceflight.">
+<meta property="og:url" content="https://jonsowman.com/hab/predictor.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/" aria-current="page">Projects</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/about/">About</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/hab/">Hab</a></li>
+<li aria-current="page">Landing Predictor</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="HAB Projects">
+<p class="side-title">HAB Projects</p>
+<ul>
+<li><a href="/hab/ferret.html">Ferret</a></li>
+<li><a href="/hab/joey.html">Joey</a></li>
+<li><a href="/hab/predictor.html" class="active" aria-current="page">Landing Predictor</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="prose">
+<h1 id="cusf-landing-predictor">CUSF Landing Predictor</h1>
+<p class="lede">A web tool for predicting the flight path and landing location of latex sounding balloons.</p>
+<p>Given a launch site, a balloon and a payload, the predictor models the ascent and descent of the balloon against forecast winds and returns a predicted trajectory, burst point and landing location. It was written for Cambridge University Spaceflight (CUSF), and the standalone version released in 2010 is still the basis of the predictor running today at <a href="https://predict.sondehub.org/">predict.sondehub.org</a>.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>A prediction takes the launch parameters and the forecast winds and works out where the balloon will go:</p>
+<ul>
+<li><strong>Inputs</strong> &mdash; the launch site (chosen from a list, or set by clicking the map), launch time, ascent rate or burst altitude, descent rate, and the flight profile.</li>
+<li><strong>Wind data</strong> &mdash; the NOAA GFS model, fetched over the network. Standard predictions use the 1.0&deg; data with 26 vertical pressure levels; high-definition predictions use the 0.5&deg; data with 47 levels.</li>
+<li><strong>Output</strong> &mdash; the predicted track, burst point and landing location drawn on a map, with a latitude/longitude &ldquo;delta square&rdquo; showing the spread of the landing site for the requested uncertainty, and downloadable KML and CSV.</li>
+</ul>
+<p>Every scenario is stored against an identifier derived from its launch parameters, so a prediction can be revisited or shared as a permalink and re-run with the same inputs.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<figure class="flow">
+<svg viewBox="0 0 800 190" role="img" aria-labelledby="predflow-title predflow-desc">
+<title id="predflow-title">How a landing prediction is made</title>
+<desc id="predflow-desc">Launch parameters and a NOAA GFS wind field are fed into the prediction model, which returns the flight path (ascent, burst and descent) and a landing prediction plotted on a map with a delta square and downloadable KML and CSV.</desc>
+<defs>
+<marker id="predflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+</marker>
+</defs>
+<rect class="fl-box" x="20" y="24" width="190" height="52" rx="8" />
+<text x="115" y="45" text-anchor="middle">Launch parameters</text>
+<text class="fl-sub" x="115" y="62" text-anchor="middle">site, time, ascent, burst</text>
+<rect class="fl-box" x="20" y="108" width="190" height="52" rx="8" />
+<text x="115" y="129" text-anchor="middle">Wind data</text>
+<text class="fl-sub" x="115" y="146" text-anchor="middle">NOAA GFS, via OPeNDAP</text>
+<rect class="fl-box" x="260" y="66" width="220" height="52" rx="8" />
+<text x="370" y="87" text-anchor="middle">Prediction model</text>
+<text class="fl-sub" x="370" y="104" text-anchor="middle">run by predict.py</text>
+<rect class="fl-box" x="530" y="24" width="250" height="52" rx="8" />
+<text x="655" y="45" text-anchor="middle">Flight path</text>
+<text class="fl-sub" x="655" y="62" text-anchor="middle">ascent, burst and descent</text>
+<rect class="fl-node" x="530" y="108" width="250" height="52" rx="8" />
+<text x="655" y="129" text-anchor="middle">Landing prediction</text>
+<text class="fl-sub" x="655" y="146" text-anchor="middle">map, delta square, KML and CSV</text>
+<line class="fl-line" x1="212" y1="50" x2="256" y2="80" marker-end="url(#predflow-arrow)" />
+<line class="fl-line" x1="212" y1="134" x2="256" y2="104" marker-end="url(#predflow-arrow)" />
+<line class="fl-line" x1="482" y1="80" x2="526" y2="56" marker-end="url(#predflow-arrow)" />
+<line class="fl-line" x1="482" y1="104" x2="526" y2="128" marker-end="url(#predflow-arrow)" />
+</svg>
+<figcaption><strong>From launch parameters to a landing site.</strong> The model integrates the balloon&rsquo;s ascent and descent through the forecast wind field, and the result is drawn as a track with an uncertainty square around the landing location.</figcaption>
+</figure>
+<p>The core is a C model that integrates the balloon&rsquo;s ascent and descent through the wind field; the original landing prediction code was written by Rob Anderson and modified by Fergus Noble. A Python script, <code>predict.py</code>, fetches the GFS data with pydap, writes the scenario to an INI file and runs the model. The front end is PHP with jQuery, and draws the results on a map. Predictions are cached in per-scenario directories and expire after seven days, with nightly cron jobs clearing the pydap cache and pruning old predictions.</p>
+
+<h2 id="standalone-predictor">The standalone predictor</h2>
+<p>The Version 2 tool was released in 2010 as a standalone version of the predictor, so that it could be installed and run independently of the website around it. The repository, <a href="https://github.com/jonsowman/cusf-standalone-predictor">jonsowman/cusf-standalone-predictor</a>, holds the whole system &mdash; the C model, the Python glue, the PHP front end and the JavaScript interface &mdash; under the GPL.</p>
+<p>Most of the new work in Version 2 was in the web interface, written by Jon Sowman and Adam Greig:</p>
+<ul>
+<li>the front end and the JavaScript modules that drive it (<code>index.php</code> and <code>js/pred/</code>);</li>
+<li>map interaction &mdash; setting the launch location by clicking the map or entering it by hand, panning to the result, marker information giving the burst latitude, longitude and time, and the delta square drawn around the landing site;</li>
+<li>scenarios &mdash; launch sites read from <code>sites.json</code>, predictions saved and loaded by their identifier, hash links in the URL, and the form re-populated from an existing prediction;</li>
+<li>the debug console and the about window, and the messages shown when an input is out of range or a prediction fails.</li>
+</ul>
+<p>Adam Greig wrote much of <code>predict.py</code> and the burst calculator, whose maths came from a spreadsheet by Steve Randall; Daniel Richman later reworked the error handling and the handling of the uncertainty deltas, and fixed a number of issues in the prediction and CSV output. The repository carries about 330 commits, the great majority of them from the first two years.</p>
+
+<h2 id="today">Where it runs now</h2>
+<p>The instance at <a href="https://predict.sondehub.org/">predict.sondehub.org</a> is the Leaflet version, maintained by <a href="https://github.com/projecthorus/leaflet_predictor">Project Horus</a>. The map has moved from Google Maps to Leaflet with OpenStreetMap tiles, and the prediction itself now runs behind the <a href="https://github.com/cuspaceflight/tawhiri">Tawhiri</a> API, a later CUSF rewrite of the model, through a SondeHub-hosted instance. The old predictor URL at habhub.org now forwards to the SondeHub tracker, but the running tool still carries the Version 2 credit in its about box.</p>
+
+<h2 id="credits">Credits</h2>
+<div class="table-wrap compact">
+<table>
+<thead>
+<tr><th scope="col">Who</th><th scope="col">What</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Cambridge University Spaceflight</th><td>The project, and the owner of the copyright.</td></tr>
+<tr><th scope="row">Rob Anderson</th><td>The original landing prediction model.</td></tr>
+<tr><th scope="row">Fergus Noble</th><td>Modifications to the model, and other early work.</td></tr>
+<tr><th scope="row">Ed Moore</th><td>Early work on the predictor.</td></tr>
+<tr><th scope="row">Rich Wareham</th><td>The new predictor and the hourly predictor system.</td></tr>
+<tr><th scope="row">Jon Sowman and Adam Greig</th><td>The Version 2 standalone tool: the web interface, scenarios and map interaction.</td></tr>
+<tr><th scope="row">Daniel Richman</th><td>Later development and maintenance: error handling, uncertainty deltas and CSV output.</td></tr>
+<tr><th scope="row">Steve Randall</th><td>The burst calculator maths.</td></tr>
+<tr><th scope="row">Robert Harrison</th><td>NOTAM and airspace KML, from notaminfo.com, with the permission of David Massie.</td></tr>
+<tr><th scope="row">Mark Jessop / Project Horus</th><td>Leaflet mapping and the Tawhiri API behind the SondeHub instance.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/jonsowman/cusf-standalone-predictor">The standalone predictor on GitHub</a></li>
+<li><a href="https://predict.sondehub.org/">predict.sondehub.org</a> &mdash; the predictor as it runs today</li>
+<li><a href="https://github.com/cuspaceflight/tawhiri">Tawhiri</a> &mdash; CUSF&rsquo;s landing prediction API</li>
+<li><a href="https://github.com/cuspaceflight">Cambridge University Spaceflight on GitHub</a></li>
+</ul>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
+</html>
