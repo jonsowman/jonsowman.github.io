@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tinyPFC | Jon Sowman</title>
+<meta name="description" content="tinyPFC: a compact phase-fired triac controller for a single-phase 15 A mains load, with inbuilt load current sensing and an SPI control interface.">
+<meta name="author" content="Jon Sowman">
+<link rel="canonical" href="https://jonsowman.com/electronics/tinypfc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jon Sowman">
+<meta property="og:title" content="tinyPFC | Jon Sowman">
+<meta property="og:description" content="tinyPFC: a compact phase-fired triac controller for a single-phase 15 A mains load, with inbuilt load current sensing and an SPI control interface.">
+<meta property="og:url" content="https://jonsowman.com/electronics/tinypfc.html">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/media/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/media/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/media/css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JS</span><span class="brand-name">Jon Sowman</span></a>
+<nav class="primary-nav" aria-label="Primary">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/" aria-current="page">Projects</a></li>
+<li><a href="/notes/">Notes</a></li>
+<li><a href="/about/">About</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<div class="wrap">
+<ol>
+<li><a href="/">Home</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/electronics/">Electronics</a></li>
+<li aria-current="page">tinyPFC</li>
+</ol>
+</div>
+</nav>
+<div class="wrap page-wrap">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="Electronics Projects">
+<p class="side-title">Electronics Projects</p>
+<ul>
+<li><a href="/electronics/ultrasound.html">Ultrasound Ranger</a></li>
+<li><a href="/electronics/altimeter.html">Altitude Logger</a></li>
+<li><a href="/electronics/spirit_level.html">Digital Spirit Level</a></li>
+<li><a href="/electronics/ukhasnet.html">UKHASnet</a></li>
+<li><a href="/electronics/evlogger.html">EV Logger</a></li>
+<li><a href="/electronics/tinypfc.html" class="active" aria-current="page">tinyPFC</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="prose">
+<h1 id="tinypfc">tinyPFC</h1>
+<p class="lede">A compact phase-fired controller for one single-phase 15&nbsp;A mains load.</p>
+<p>tinyPFC switches a mains load through a triac and sets how much power that load receives by firing the triac part-way through each half-cycle of the mains. It carries its own load current sensing, synchronises itself to the mains zero crossings, and takes its instructions over an SPI bus from whatever board it is plugged into. It was designed to sit alongside a pvheat board, which can also be fed its 3V3 rail through the control header.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>Turning a mains load down is done by <em>phase firing</em>: rather than switching the triac on for a whole half-cycle, it is held off for part of the half-cycle and then triggered, so the load only conducts for the remainder. Once the triac fires it latches on until the current falls to zero at the next zero crossing, which is also the moment the controller has to have made its next decision.</p>
+<p>That timing is handled entirely by hardware peripherals:</p>
+<ul>
+<li>An analogue comparator watches the mains and triggers Timer&nbsp;1's <strong>input capture</strong> at every zero crossing. The captured value gives the half-cycle period, which is how the controller stays locked to the mains frequency.</li>
+<li>The zero-crossing interrupt turns the triac gate off, records the period, sets the next firing instant in the output compare register, and flips the input capture edge so the next interrupt comes half a cycle later.</li>
+<li>The output compare interrupt fires the triac gate at the chosen instant.</li>
+</ul>
+<p>The relationship between conduction angle and delivered power is not linear, so a 101-entry table maps a requested load power in watts (as a percentage of the 3&nbsp;kW full-scale figure) straight onto a firing delay expressed as a fraction of the half-cycle. The same table is what makes the controller usable: without it the mapping from a requested power to a firing angle would have to be computed on the fly.</p>
+
+<h2 id="hardware">Hardware</h2>
+<figure>
+<picture><source srcset="/media/images/tinypfc-board.webp" type="image/webp"><img src="/media/images/tinypfc-board.png" alt="tinyPFC revision 2.0 printed circuit board render, showing the mains section on the left and the low voltage electronics on the right" /></picture>
+<figcaption>tinyPFC revision 2.0. The mains terminals, triac, heatsink and isolating transformer are on the left, behind routed isolation slots; the logic, current sense and programming headers are on the right.</figcaption>
+</figure>
+<ul>
+<li><strong>Microcontroller</strong> &mdash; an ATmega running at 3.3&nbsp;V and 16&nbsp;MHz, with an AVR&nbsp;ISP header, an FTDI serial header for debug, and a tactile reset switch.</li>
+<li><strong>Current sensing</strong> &mdash; an isolated current sensor (an ACS710, the 56&nbsp;mV/A part) measures the load current, followed by an LTC6910 switched-gain amplifier whose gain is selected in software from 1 to 100, and an LTC1966 precision RMS-to-DC converter. The microcontroller therefore sees both a scaled instantaneous current signal and a converted true-RMS value.</li>
+<li><strong>Voltage sensing</strong> &mdash; resistive dividers from the mains give the ADC a bus voltage and a sine signal; the rail voltages are monitored too.</li>
+<li><strong>Load control</strong> &mdash; an MOC3022 optocoupler drives the triac gate, keeping the logic isolated from the mains. The triac is a 16&nbsp;A, 600&nbsp;V part with an RC snubber and a 4.4&nbsp;&deg;C/W heatsink, and revision 2.0 added a 50&nbsp;mm fan and its header.</li>
+<li><strong>Temperature</strong> &mdash; a DS18B20 on the board.</li>
+<li><strong>Power</strong> &mdash; a 2&nbsp;VA, 6&nbsp;VAC isolating transformer and bridge rectifier feed a 3.3&nbsp;V LDO. The board can instead run from a DC wall wart on a 2.1&nbsp;mm jack, or take 3V3 directly from another board, with a DPDT switch selecting the source and separate indicator LEDs for mains and DC power.</li>
+<li><strong>Connections</strong> &mdash; screw terminals for mains in and load out, the DC jack, an SPI control header (which also carries the 3V3 supply to a pvheat board), and the programming headers.</li>
+</ul>
+<p>The mains side is kept away from the low voltage side by routed slots in the board and by the isolation barrier in the transformer, the current sensor and the opto-isolated gate drive. The board is marked with high voltage warnings front and back because lethal potentials are present in every load state, including when the load is off.</p>
+
+<h2 id="schematic">Schematic</h2>
+<figure>
+<a href="/media/images/tinypfc-schematic.png"><picture><source srcset="/media/images/tinypfc-schematic.webp" type="image/webp"><img src="/media/images/tinypfc-schematic.png" alt="tinyPFC revision 2.0 schematic" loading="lazy" decoding="async" /></picture></a>
+<figcaption>The revision 2.0 schematic, drawn in Eagle (click to open full size).</figcaption>
+</figure>
+
+<h2 id="firmware">Firmware</h2>
+<p>The firmware is plain AVR-GCC C, built from a Makefile and flashed with avrdude over an AVRISP&nbsp;mkII. It is split into small modules:</p>
+<ul>
+<li><code>main.c</code> &mdash; initialisation and the main loop.</li>
+<li><code>control.c</code> &mdash; the comparator and Timer&nbsp;1 setup, the two interrupts described above, the power-to-firing-angle lookup table, and <code>set_load_power()</code>.</li>
+<li><code>sense.c</code> &mdash; the ADC (AVCC reference, prescaled to 125&nbsp;kHz) and the switched-gain amplifier gain selection.</li>
+<li><code>comms.c</code> &mdash; an SPI slave with a five-byte message format: a 0xAA sync byte, a command byte and payload, answered with the same buffer. Two commands are implemented, a ping and a set-power.</li>
+<li><code>led.c</code> and <code>uart.c</code> &mdash; the status and warning LEDs, and a 38400&nbsp;baud debug output.</li>
+</ul>
+<p>The SPI interface doubles as the programming interface and as the way a host board asks for a particular load power, which is what makes the board usable as a building block rather than a standalone product.</p>
+
+<h2 id="design-notes">Design notes</h2>
+<ul>
+<li><strong>Heatsink sizing</strong> &mdash; worst case is 15&nbsp;W of dissipation at 15&nbsp;A with a 125&nbsp;&deg;C junction limit and a 40&nbsp;&deg;C ambient, which needs about 5.7&nbsp;&deg;C/W. A 5&nbsp;&deg;C/W or better heatsink was required; the part chosen is 4.4&nbsp;&deg;C/W.</li>
+<li><strong>Current sense budget</strong> &mdash; the first revision used a 1&nbsp;m&Omega; shunt (1&nbsp;mV/A) into a fixed 20&nbsp;V/V difference amplifier, giving 20&nbsp;mV/A and a swing of &plusmn;300&nbsp;mV either side of mid-rail at 15&nbsp;A RMS; the converter needs at least 5&nbsp;mV RMS in and takes up to 1&nbsp;V peak to peak.</li>
+<li><strong>Supply budget</strong> &mdash; the transformer is rated at 250&nbsp;mA, against roughly 100&nbsp;mA for the triac gate drive, 10&nbsp;mA for the AVR, 1.5&nbsp;mA for the serial link and up to 80&nbsp;mA for the four LEDs.</li>
+</ul>
+
+<h2 id="history">History</h2>
+<p>The schematic was started in September 2011, with the current sensing and the opto-isolated gate drive settled that November. The revision 2.0 board &mdash; the one rendered above &mdash; was finished and sent for fabrication in March 2013, and was being tested in March 2014. Over 120 commits of board layout, library and firmware work went into it.</p>
+<p>Nothing came of the project beyond the bench: it is a controller that was designed, built and characterised rather than one that went into service.</p>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Created by <a href="https://jonsowman.com">Jon Sowman</a></p>
+<p class="footer-meta"><span>MØJSN</span><span aria-hidden="true">·</span><a href="/media/jonsowman.asc">PGP 0CB6063D</a></p>
+</div>
+</footer>
+</body>
+</html>
