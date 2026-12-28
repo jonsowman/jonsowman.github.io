@@ -61,7 +61,7 @@
 <main id="main" class="prose">
 <h1 id="tinypfc">tinyPFC</h1>
 <p class="lede">A compact phase-fired controller for one single-phase 15&nbsp;A mains load.</p>
-<p>tinyPFC switches a mains load through a triac and sets how much power that load receives by firing the triac part-way through each half-cycle of the mains. It carries its own load current sensing, synchronises itself to the mains zero crossings, and takes its instructions over an SPI bus from whatever board it is plugged into. It was designed to sit alongside a pvheat board, which can also be fed its 3V3 rail through the control header.</p>
+<p>tinyPFC switches a mains load through a triac and sets how much power that load receives by firing the triac part-way through each half-cycle of the mains. It carries its own load current sensing, synchronises itself to the mains zero crossings, and takes its instructions over an SPI bus from whatever board it is plugged into. It was designed to sit alongside a companion controller board, sharing a 3V3 rail over the control header.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <p>Turning a mains load down is done by <em>phase firing</em>: rather than switching the triac on for a whole half-cycle, it is held off for part of the half-cycle and then triggered, so the load only conducts for the remainder. Once the triac fires it latches on until the current falls to zero at the next zero crossing, which is also the moment the controller has to have made its next decision.</p>
@@ -85,7 +85,7 @@
 <li><strong>Load control</strong> &mdash; an MOC3022 optocoupler drives the triac gate, keeping the logic isolated from the mains. The triac is a 16&nbsp;A, 600&nbsp;V part with an RC snubber and a 4.4&nbsp;&deg;C/W heatsink, and revision 2.0 added a 50&nbsp;mm fan and its header.</li>
 <li><strong>Temperature</strong> &mdash; a DS18B20 on the board.</li>
 <li><strong>Power</strong> &mdash; a 2&nbsp;VA, 6&nbsp;VAC isolating transformer and bridge rectifier feed a 3.3&nbsp;V LDO. The board can instead run from a DC wall wart on a 2.1&nbsp;mm jack, or take 3V3 directly from another board, with a DPDT switch selecting the source and separate indicator LEDs for mains and DC power.</li>
-<li><strong>Connections</strong> &mdash; screw terminals for mains in and load out, the DC jack, an SPI control header (which also carries the 3V3 supply to a pvheat board), and the programming headers.</li>
+<li><strong>Connections</strong> &mdash; screw terminals for mains in and load out, the DC jack, an SPI control header (which also carries the shared 3V3 rail), and the programming headers.</li>
 </ul>
 <p>The mains side is kept away from the low voltage side by routed slots in the board and by the isolation barrier in the transformer, the current sensor and the opto-isolated gate drive. The board is marked with high voltage warnings front and back because lethal potentials are present in every load state, including when the load is off.</p>
 
