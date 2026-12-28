@@ -107,6 +107,10 @@ system, we hope to make this version easier to track &amp; find.</p>
 <h2 id="links">Links</h2>
 <p><a href="/media/apextech.pdf">Technical Guide</a><br />
 <a href="/media/apex-programming-guide.pdf">Programming Guide</a><br />
+<a href="/media/apex-pic-programming-guide.pdf">PIC Programming Guide</a><br />
+<a href="/media/apex-ii-comms-protocol.pdf">Communications Protocol</a><br />
+<a href="/media/apex-ii-press-release.pdf">Press Release</a><br />
+<a href="/media/apextech-2010-04.pdf">Technical Guide (April 2010)</a><br />
 <a href="https://github.com/apexhab/apex-ii" target="_blank" rel="noopener">Github Repo</a></p>
 <h2 id="project-details">Project Details</h2>
 <p>The Apex II payload has flown twice, details can be found by clicking the links
@@ -116,10 +120,10 @@ below:
 <li><a href="/apex/apex-ii-l1.html">Launch 1</a>
 (<a href="/apex/launch-1-annoucement.html">annoucement</a>) 17/07/10. <b>Recovered.</b> (<a href="/media/data/apex-ii-l1-track.kml">KML track</a>/Google
 Maps) (<a href="/media/data/apex-ii-l1-track_w_photo_web.kml">with
-photos</a>)</li>
+photos</a>) (<a href="/media/data/apex-ii-l1-track.gpx">GPX</a> &middot; <a href="/media/data/apex-ii-l1-tracker.txt">received packet log</a>)</li>
 <li><a href="/apex/apex-ii-l2.html">Launch 2</a>
 (<a href="/apex/launch-2-annoucement.html">annoucement</a>) 09/04/11. <b>Recovered.</b> (<a href="/media/data/apex-ii-l2-track.kml">KML track</a>/Google
-Maps)</li>
+Maps) (<a href="/media/data/apex-ii-l2-chase.gpx">chase car GPX</a>)</li>
 </ul>
 <p>We have a PDF detailing the technical hardware on the payload. The current
 version can be found <a href="/media/apextech.pdf">here</a>.</p> <p><strong>Contact us</strong>: send an email to our
@@ -129,7 +133,7 @@ mailing list at <a href="mailto:team@apexhab.org">team@apexhab.org</a>.</p>
 <p>The payload on this project is completely different to that of Apex I.  The radio system will have a downlink on 434.075 MHz to make use of the distributed listener,  following the comms protocol detailed <a title="http://wiki.ukhas.org.uk/communication:protocol" href="https://wiki.ukhas.org.uk/communication:protocol">here</a>.</p>
 <p>The &lt;custom data&gt; field of the protocol will contain all the data from our onboard sensors and other equipment. For information and details on the content, format and specification of this part of the telemetry, refer to the Custom Data Format technical document (<a href="/media/custom-data-format.pdf">here</a>).</p>
 <p>We will be using CRC16 for the checksum as it is much better than XOR or CRC8. We have example code for generating a CRC16 checksum on a PICAXE (<a href="https://github.com/apexhab/apex-ii/blob/master/Program/example-code/crc16.bas">here</a>), and will be implementing this properly for the telemetry packets.</p>
-<p>The balloon side radio equipment will consist of one NiM2 narrowband FM  transciever from Radiometrix <a title="http://www.radiometrix.co.uk/products/nim2.htm" href="https://www.radiometrix.co.uk/products/nim2.htm">link</a>. Current designs designate two modes of data transmission. Packets will be sent almost continuously, alternating between modes. We will create the flight XML for the tracker to set dl-fldigi to configure itself to one mode (the proven one) by default, and require the user to manually switch to the other if they wish to decode that.</p>
+<p>The balloon side radio equipment will consist of one NiM2 narrowband FM  transciever from Radiometrix <a title="http://www.radiometrix.co.uk/products/nim2.htm" href="https://www.radiometrix.co.uk/products/nim2.htm">link</a>. Current designs designate two modes of data transmission. Packets will be sent almost continuously, alternating between modes. We will create the flight XML for the tracker to set dl-fldigi to configure itself to one mode (the proven one) by default, and require the user to manually switch to the other if they wish to decode that. The flight XML we used with the tracker is available <a href="/media/data/apex-ii-flight-xml.xml">here</a>.</p>
 <ul>
 <li>
 RTTY - 50 baud radioteletype. Proven atmospheric penetration and is required
@@ -222,6 +226,10 @@ sensors to a count value which the flight computer can request  once a minute,
 before it is reset to 0. This daughterboard design is on github (<a href="https://github.com/apexhab/apex-ii/tree/master/PCB/IRD">here</a>).</p>
 <h3 id="case">Case</h3>
 <p><picture><source srcset="/media/images/apex-ii-case.webp" type="image/webp"><img alt="" src="/media/images/apex-ii-case.jpg" loading="lazy" decoding="async" /></picture></p>
+<figure>
+<picture><source srcset="/media/images/apex-ii-case-cutaway.webp" type="image/webp"><img src="/media/images/apex-ii-case-cutaway.jpg" alt="CAD cutaway of the Apex II case" loading="lazy" decoding="async" /></picture>
+<figcaption>Cutaway of the Apex II case design.</figcaption>
+</figure>
 <h3 id="base-stations-receivers">Base Stations  &amp; Receivers</h3>
 <p>We'll be using the standard AM-SSB capable radio and dl-fldigi to  decode the incoming signals from the balloon. It's after that that  things get a little more complex.</p>
 <p>We would like to be able to visually plot the balloon's position on a  map without relying on an internet connection. As such we aim to write  software to take data from dl-fldigi via its TCP port and output it to the tracking system  we used on Apex I as this worked brilliantly. The data will be fed to Mappoint 2004 so we can see the balloon's position without requiring internet access.</p>
